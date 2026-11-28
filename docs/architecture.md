@@ -122,7 +122,7 @@ installed locally.
 
 | Check | Content |
 |---|---|
-| Conventions | branch name and PR title (needs the Jira key) |
+| Conventions | branch name and PR title (needs the Jira key, except on `content/<slug>` PRs) |
 | RTL | `scripts/rtl-check.mjs` on templates and changed CSS/HTML |
 | Secret scan | gitleaks |
 | Lint | JavaScript and generated HTML |

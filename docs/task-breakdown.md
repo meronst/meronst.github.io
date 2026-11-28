@@ -1,9 +1,9 @@
 # meron.tours v3.0 — Task breakdown
 
-Status: draft, 27/11/2026
+Status: approved, 28/11/2026
 
-Proposal for the Jira epic and its issues. Nothing is created in Jira until Meron approves it. Once the issues exist,
-Jira is the source of truth for their status.
+The Jira epic and its issues. They are created once the meron.tours Jira project exists. From then on, Jira is the
+source of truth for their status.
 
 **Epic:** "v3.0 — Tour pages and online booking"
 
@@ -99,8 +99,8 @@ data file to a checked, built tour page. The slice stops at the build because th
 | B1 | Live featured page: both descriptions say 7 tours, there are 8 | low | Hotfix to `main` now; S6 then calculates the count |
 | B2 | `lectures.html` has 1,537 NUL bytes after `</html>`, so Git treats it as binary | low | Fix on the release branch with a regression test, after S2 |
 
-## To decide with this approval
-| # | Question | Proposal |
+## Decisions made at approval (28/11/2026)
+| # | Question | Decision |
 |---|---|---|
-| 1 | The gate requires a Jira key in every PR title. What about `content/<slug>` PRs? | Exempt them, so publishing a tour doesn't need a ticket. The other checks still run. |
-| 2 | B1 is on the live site, and there is no gate on `main` yet | Hotfix it now with a manual check. The regression test arrives with S6, which is later than the dev-workflow rule asks. |
+| 1 | The gate requires a Jira key in every PR title. What about `content/<slug>` PRs? | They are exempt, so publishing a tour doesn't need a ticket. The other checks still run. |
+| 2 | B1 is on the live site, and there is no gate on `main` yet | Hotfix it with a manual check, after its bug ticket is opened. The regression test arrives with S6, an agreed exception to the dev-workflow rule. |
