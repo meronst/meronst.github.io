@@ -19,10 +19,11 @@ Visitor's browser ─► tour page ─► Tickchak widget (registration + paymen
 ```
 src/
   tours/<slug>.md            one data file per tour
+  tours/tours.11tydata.js    shared settings for tour files (layout, address)
   _data/site.json            site-wide settings (§4)
   _data/strings.json         Hebrew UI text used by the templates
-  _includes/                 layout, header, footer, booking box, tour card, cancellation policy
-  tour.njk                   tour page template   -> /tours/<slug>.html
+  _includes/                 base layout, tour page template (tour.njk), header, footer;
+                             later: booking box, tour card, cancellation policy
   featured.njk               featured page        -> /tours/featured.html
   sitemap.njk                                     -> /sitemap.xml
 lib/                         copy list; tour validation and booking-state logic (pure functions, unit-tested)
@@ -46,14 +47,14 @@ The file name is the slug: `src/tours/mar-saba.md` → `/tours/mar-saba.html`. T
 | `hook` | always | card text; bold allowed |
 | `order` | always | position on the featured page; unique |
 | `image` (`src`, `alt`) | always | card and hero |
-| `page` | optional, default `false` | `false`: card only, linking to the contact form |
-| `description` | if `page` | meta description |
+| `hasPage` | optional, default `false` | `false`: card only, linking to the contact form (not `page`: Eleventy reserves that name) |
+| `description` | if `hasPage` | meta description |
 | `ogImage` | optional | defaults to `image.src` |
-| `meetingPoint`, `difficulty`, `distance`, `ages` | if `page` | detail chips |
-| `route` (list) | if `page` | route of the day |
+| `meetingPoint`, `difficulty`, `distance`, `ages` | if `hasPage` | detail chips |
+| `route` (list) | if `hasPage` | route of the day |
 | `gallery` (list of `src`, `alt`) | optional | |
-| `bring` (list), `suitability` | if `page` | "what to know" |
-| `date`, `time` | optional, together | an open date; needs `page: true` |
+| `bring` (list), `suitability` | if `hasPage` | "what to know" |
+| `date`, `time` | optional, together | an open date; needs `hasPage: true` |
 | `tickchakEvent` | with a date | Tickchak event code |
 | `soldOut` | optional, default `false` | needs a date |
 
@@ -63,7 +64,7 @@ Validation fails the build when:
 - a referenced image doesn't exist;
 - `order` is used twice, or a slug is `featured`, `companies`, `events`, `seniors` or `youth`.
 
-All eight current cards become data files. Seven stay `page: false`. The pilot, Mar Saba, gets `page: true`.
+All eight current cards become data files. Seven stay `hasPage: false`. The pilot, Mar Saba, gets `hasPage: true`.
 This keeps one source for the featured page. The card count in its description is then calculated; today it still
 says 7 although there are 8 cards.
 
@@ -88,7 +89,7 @@ sales through a direct Tickchak link, so don't publish or share the event link b
 | Sold out | `soldOut: true` | "אזלו המקומות" + waiting list | date + "אזלו המקומות" |
 | Past | today is after `date` | "הסיור התקיים…" + contact link | no date, no badge |
 
-Order of precedence: past, then sold out, then coming soon, then open. A tour with `page: false` is outside this table.
+Order of precedence: past, then sold out, then coming soon, then open. A tour with `hasPage: false` is outside this table.
 
 - **Past without a daily rebuild:** the build sets the state using the `Asia/Jerusalem` date. A small script on the
   tour and featured pages checks the date again in the browser, so the page changes on time even if nothing is
@@ -132,8 +133,11 @@ installed locally.
 
 Differences from the dev-workflow gate: no database integration tests and no type check (plain JavaScript, no
 database). `assets/site.css` already has physical left/right declarations, so the RTL check starts with new and changed
-lines. HTML linting and automated accessibility checks start with the first generated page (S3); the hand-written pages
-are not held to them. Automated checks don't prove IS 5568 compliance: the pilot also gets a manual keyboard, screen reader and
+lines. HTML linting (`scripts/lint-html.mjs`) and automated accessibility checks cover generated pages only; the
+hand-written pages are not held to them. The accessibility check skips the header logo text.
+
+**Placeholders:** unfinished tour text is marked `[להשלמה]`. A PR into `main` fails while a published page still
+contains the marker; `deploy.yml` must run the same check (S11). Automated checks don't prove IS 5568 compliance: the pilot also gets a manual keyboard, screen reader and
 phone check, including the real Tickchak widget.
 
 **Ruleset:** `pre-merge gate` requires all seven checks. It targets `release/**` from S2. `main` is added at the v3.0
