@@ -1,0 +1,96 @@
+# Pre-merge gate: runs on every pull request into a version branch or main.
+# Each job is one check on the PR; the repository ruleset makes all seven required before merging.
+name: Pre-merge gate
+
+on:
+  pull_request:
+    branches: [main, "release/**"]
+    # "edited" re-runs the checks when the title or target branch changes.
+    types: [opened, synchronize, reopened, edited]
+
+# Least privilege: the jobs may only read. pull-requests: read lets gitleaks list the PR's commits.
+permissions:
+  contents: read
+  pull-requests: read
+
+# A newer push to the same PR cancels the older run.
+concurrency:
+  group: pre-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  conventions:
+    name: Conventions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/check-conventions.mjs
+        # Passed as environment variables, never pasted into the command: a PR title is untrusted text.
+        env:
+          PR_BASE: ${{ github.base_ref }}
+          PR_BRANCH: ${{ github.head_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+
+  rtl:
+    name: RTL check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, needed to find which lines the PR changed
+      - uses: ./.github/actions/setup
+      - run: make rtl-check
+        env:
+          RTL_BASE: origin/${{ github.base_ref }}
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLEAKS_ENABLE_COMMENTS: "false" # commenting would need write permission
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: make lint
+
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: make test-unit
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: make build
+      - run: make test-build
+
+  e2e:
+    name: E2E
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npx playwright install --with-deps chromium
+      # The quick @smoke tests for a version branch; everything before code reaches main.
+      - run: make test-e2e
+        env:
+          E2E_SCOPE: ${{ github.base_ref == 'main' && 'full' || 'smoke' }}

@@ -132,8 +132,12 @@ installed locally.
 
 Differences from the dev-workflow gate: no database integration tests and no type check (plain JavaScript, no
 database). `assets/site.css` already has physical left/right declarations, so the RTL check starts with new and changed
-lines. Automated checks don't prove IS 5568 compliance: the pilot also gets a manual keyboard, screen reader and
+lines. HTML linting and automated accessibility checks start with the first generated page (S3); the hand-written pages
+are not held to them. Automated checks don't prove IS 5568 compliance: the pilot also gets a manual keyboard, screen reader and
 phone check, including the real Tickchak widget.
+
+**Ruleset:** `pre-merge gate` requires all seven checks. It targets `release/**` from S2. `main` is added at the v3.0
+release, once the workflow is on `main`: before that, a hotfix PR into `main` would wait for checks that never run.
 
 **`deploy.yml`:** on push to `main`: install, test, build, upload `_site/`, deploy.
 
