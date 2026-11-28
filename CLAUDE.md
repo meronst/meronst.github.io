@@ -3,10 +3,10 @@
 ## Project
 - What: Meron Statter's site — lectures and guided tours ("לטייל את הסיפור"). Static HTML on GitHub Pages, domain meron.tours.
 - Users: individuals booking public tours; organizations (welfare managers, schools, senior clubs, Scouts) requesting lectures/tours.
-- Jira: site meronst.atlassian.net, project key TBD (project not created yet)
-- Current version: v3.0 — dedicated tour pages + Tickchak booking (payment, max tickets, sold out, waiting list). Branch: release/v3.0.
+- Jira: site meronst.atlassian.net, project key MT
+- Current version: v3.0 — dedicated tour pages + Tickchak booking (payment, max tickets, sold out, waiting list). Version epic MT-1, branch release/v3.0.
 - Stack: static HTML/CSS + GitHub Pages; v3.0 moves to Eleventy 3 + GitHub Actions deploy (docs/decisions/0002-tour-page-generator.md)
-- Current phase: 3 Task breakdown, approved 28/11/2026 (docs/task-breakdown.md). Next: create the Jira issues, then Phase 4. Phases 1 and 2 approved 27/11/2026.
+- Current phase: 4 Implementation. Phase 3 (docs/task-breakdown.md) approved 28/11/2026; Phases 1 and 2 approved 27/11/2026.
 
 ## Conventions
 Follow the dev-workflow conventions: gated phases (wait for approval between phases); one Jira parent epic and one

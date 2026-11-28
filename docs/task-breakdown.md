@@ -2,10 +2,11 @@
 
 Status: approved, 28/11/2026
 
-The Jira epic and its issues. They are created once the meron.tours Jira project exists. From then on, Jira is the
-source of truth for their status.
+The Jira epic and its issues, created in project MT on 28/11/2026. Jira is the source of truth for their status.
 
-**Epic:** "v3.0 — Tour pages and online booking"
+**Epic:** MT-1 "v3.0 — Tour pages and online booking"
+
+Jira keys: S1–S11 are MT-2 to MT-12, M1–M5 are MT-13 to MT-17, B1 is MT-18, B2 is MT-19.
 
 ## Stories
 Each story is at most one day. The acceptance criteria become its tests. Order matters: S1–S3 give a thin slice from a
