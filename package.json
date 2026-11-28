@@ -1,0 +1,17 @@
+{
+  "name": "meron-tours",
+  "private": true,
+  "type": "module",
+  "description": "meron.tours static site",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}
