@@ -25,7 +25,7 @@ src/
   tour.njk                   tour page template   -> /tours/<slug>.html
   featured.njk               featured page        -> /tours/featured.html
   sitemap.njk                                     -> /sitemap.xml
-lib/                         tour validation and booking-state logic (pure functions, unit-tested)
+lib/                         copy list; tour validation and booking-state logic (pure functions, unit-tested)
 tests/                       unit and E2E tests
 eleventy.config.js           copy list, collections, validation hook
 index.html, about.html, lectures.html, tours.html, tours/{companies,events,seniors,youth}.html
