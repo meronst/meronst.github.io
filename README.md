@@ -9,8 +9,19 @@ Needs Node 22 or newer.
 npm ci          # install the locked versions
 npm run serve   # build and preview with live reload (the address is printed)
 npm run build   # production build into _site/
-npm test        # build tests
+npm test        # unit and build tests
+npm run lint
+npm run rtl-check
+npm run test:e2e   # browser tests
 ```
+
+E2E tests need a browser. On Windows, use the installed Edge instead of downloading one:
+
+```powershell
+$env:E2E_CHANNEL = "msedge"
+```
+
+Every PR into `release/**` runs the pre-merge gate (`.github/workflows/pre-merge.yml`).
 
 A new public file or folder must be added to `lib/copy-list.js`, or it won't be published.
 `images/`, `assets/` and `fonts/` are copied whole, so keep drafts and original photos out of them.
