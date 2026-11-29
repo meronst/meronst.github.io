@@ -1,0 +1,56 @@
+/* ============================================================
+   Meron Tours — styles for the generated tour pages
+   Loaded after site.css. Uses CSS logical properties only (inline = along the text, block = across it),
+   so the layout follows the right-to-left direction by itself.
+   ============================================================ */
+
+/* Read by screen readers, not shown on screen. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Hidden until a keyboard user reaches it with Tab. */
+.skip-link {
+  position: absolute; inset-block-start: -100px; inset-inline-start: 12px; z-index: 300;
+  background: var(--wine); color: #fff; padding: 10px 18px; border-radius: var(--radius-sm);
+}
+.skip-link:focus { inset-block-start: 12px; }
+
+/* Short on purpose: later the booking box sits right under it on a phone. */
+.tour-hero {
+  position: relative;
+  block-size: clamp(300px, 52vh, 480px);
+  background: var(--ink);
+}
+.tour-hero img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.tour-hero-text {
+  position: absolute; inset-inline: 0; inset-block-end: 0;
+  padding-block: 70px 24px;
+  background: linear-gradient(to top, rgba(44, 24, 16, 0.92), rgba(44, 24, 16, 0.65) 60%, transparent);
+}
+.tour-hero-location { color: #fff; font-weight: 700; margin-block-end: 6px; }
+.tour-hero h1 { color: #fff; font-size: clamp(30px, 5vw, 52px); }
+
+.tour-content { max-inline-size: 860px; padding-block: 32px 64px; }
+
+.tour-chips {
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.tour-chip {
+  background: #fff; border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+  padding: 12px 16px;
+}
+.tour-chip dt { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.tour-chip dd { font-weight: 700; }
+
+.tour-story { margin-block-start: 40px; }
+.tour-story h2 { color: var(--wine); margin-block-end: 14px; }
+.tour-story p { margin-block-end: 16px; }
+.tour-story ul, .tour-story ol { padding-inline-start: 24px; margin-block-end: 16px; }
+
+.tour-contact { margin-block-start: 32px; text-align: center; }
+
+/* The copyright line in site.css is too faint on the dark footer for WCAG AA (4.5:1); brighter here. */
+.site-footer .footer-copy { color: rgba(250, 245, 236, 0.65); }

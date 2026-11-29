@@ -9,7 +9,7 @@
   "scripts": {
     "build": "eleventy",
     "serve": "eleventy --serve",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/lint-html.mjs",
     "rtl-check": "node scripts/rtl-check.mjs",
     "test": "node --test \"tests/{unit,build}/**/*.test.js\"",
     "test:unit": "node --test \"tests/unit/**/*.test.js\"",
@@ -18,9 +18,11 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",
     "eslint": "10.16.0",
-    "globals": "17.14.0"
+    "globals": "17.14.0",
+    "html-validate": "11.23.0"
   }
 }

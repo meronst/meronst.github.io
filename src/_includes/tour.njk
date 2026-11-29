@@ -1,0 +1,42 @@
+---
+layout: base.njk
+---
+{#
+  Template for one tour page. The values come from the tour's data file in src/tours/.
+  Nunjucks escapes every {{ value }} automatically, so HTML typed into a data field shows as plain text.
+  The story is the only exception: it is the file's Markdown body, already turned into HTML.
+#}
+<main id="content">
+  <div class="tour-hero">
+    <img src="{{ image.src }}" alt="{{ image.alt }}">
+    <div class="tour-hero-text">
+      <div class="container">
+        <p class="tour-hero-location">{{ location }}</p>
+        <h1>{{ title }}</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="container tour-content">
+    <section aria-labelledby="details-title">
+      <h2 id="details-title" class="visually-hidden">{{ strings.tour.details }}</h2>
+      <dl class="tour-chips">
+        {%- for key, value in { meetingPoint: meetingPoint, difficulty: difficulty, distance: distance, ages: ages } %}
+        {%- if value %}
+        <div class="tour-chip">
+          <dt>{{ strings.tour[key] }}</dt>
+          <dd><bdi>{{ value }}</bdi></dd>
+        </div>
+        {%- endif %}
+        {%- endfor %}
+      </dl>
+    </section>
+
+    <section class="tour-story" aria-labelledby="story-title">
+      <h2 id="story-title">{{ strings.tour.story }}</h2>
+      {{ content | safe }}
+    </section>
+
+    <p class="tour-contact"><a class="btn btn-dark" href="{{ site.contactUrl }}">{{ strings.tour.contact }}</a></p>
+  </div>
+</main>

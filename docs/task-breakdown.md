@@ -47,7 +47,7 @@ data file to a checked, built tour page. The slice stops at the build because th
 
 **S6. Featured page and sitemap from data** (`listing`, `slice-2`)
 - All eight current cards come from data files, in today's order and with today's text and images.
-- A `page: true` card links to its page; the others link to the contact form.
+- A `hasPage: true` card links to its page; the others link to the contact form.
 - The tour count in both descriptions is calculated.
 - The copy, right-click and keyboard blocking is gone.
 - The sitemap keeps today's URLs and adds every tour page.

@@ -1,0 +1,33 @@
+{
+  "brand": "מירון שטטר",
+  "tagline": "לטייל את הסיפור",
+  "titleSuffix": "מירון שטטר",
+  "skipToContent": "דילוג לתוכן",
+  "mainNav": "ראשי",
+  "mobileNav": "תפריט ניווט",
+  "openMenu": "תפריט",
+  "closeMenu": "סגור",
+  "nav": {
+    "home": "בית",
+    "lectures": "הרצאות",
+    "tours": "טיולים",
+    "about": "אודות",
+    "contact": "צור קשר"
+  },
+  "tour": {
+    "details": "פרטי הסיור",
+    "meetingPoint": "נקודת מפגש",
+    "difficulty": "דרגת קושי",
+    "distance": "אורך המסלול",
+    "ages": "גילאים",
+    "story": "הסיפור",
+    "contact": "לפרטים והזמנה"
+  },
+  "footer": {
+    "facebook": "פייסבוק",
+    "whatsapp": "וואטסאפ",
+    "whatsappGroup": "קבוצת הווטסאפ",
+    "openWhatsapp": "פתח וואטסאפ",
+    "copyright": "© מירון שטטר • מורה דרך ומרצה • meron.tours"
+  }
+}

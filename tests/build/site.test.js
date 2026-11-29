@@ -33,7 +33,14 @@ const requiredFiles = [
   "images/favicon.ico",
   "robots.txt",
   "sitemap.xml",
+  "assets/tour.css",
+  "tours/mar-saba.html",
 ];
+
+// Pages that Eleventy generates: they have no source file with the same name.
+const generatedPages = readdirSync(join(root, "src", "tours"))
+  .filter((name) => name.endsWith(".md"))
+  .map((name) => `tours/${name.replace(/\.md$/, ".html")}`);
 
 // Files that are in Git, as "folder/name" paths. Optional arguments limit the search to some paths.
 function trackedFiles(...paths) {
@@ -68,10 +75,15 @@ test("every HTML page and asset in Git is published", () => {
 });
 
 test("copied files are byte-identical to their source", () => {
-  const changed = published.filter(
+  const copied = published.filter((file) => !generatedPages.includes(file));
+  const changed = copied.filter(
     (file) => !existsSync(join(root, file)) || !readFileSync(join(root, file)).equals(readFileSync(join(outDir, file))),
   );
   assert.deepEqual(changed, []);
+});
+
+test("a generated page never replaces a hand-written one", () => {
+  assert.deepEqual(generatedPages.filter((file) => existsSync(join(root, file))), []);
 });
 
 test("internal files are not published", () => {
