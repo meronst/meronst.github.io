@@ -21,6 +21,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<style>
+.testimonial-slide, .testimonial-slide blockquote { margin: 0; }
+.testimonial-slide .testimonial { block-size: 100%; }
+.carousel-count { min-inline-size: 7em; text-align: center; font-weight: 700; }
+.carousel-pause {
+  background: none; border: 1px solid rgba(201,164,92,0.3); color: var(--gold);
+  border-radius: 999px; padding-block: 8px; padding-inline: 16px; cursor: pointer; font: inherit; font-size: 14px;
+}
+</style>
 </head>
 <body>
 
@@ -191,6 +200,122 @@
   </div>
 </section>
 
+<!-- Testimonials -->
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label">מה אומרים</span>
+      <h2>מטיילים מספרים</h2>
+    </div>
+    <div class="testimonial-carousel" id="featuredCarousel" style="max-width: 780px; margin-inline: auto;">
+      <div class="carousel-track">
+      <figure class="testimonial-slide active">
+        <blockquote class="testimonial">
+          <p>"אין אתר ואין טיול שמירון לא מצליח להעביר את הסיפור שלו. הוא מסקרן, מעניין, שואל שאלות, פותח את המחשבות ומפתח את היצירתיות - הכל בדרכו המיוחדת בעת ההדרכה - ממש ככה"</p>
+          <div class="author">מיכל · הרודיון, בעקבות המלך שהזיז הרים</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"היה משובח! המסלול שבחרת לנו מקסים, ההסברים היו מרתקים, המראות והנופים היו מדהימים. ומרגש לא פחות ממראה הנרות, היה לראות את הפנים שלך - מתרגש כשאתה רואה את ההנאה שלנו. תודה מירון"</p>
+          <div class="author">יעל · טרק חג האורות של מרסבא</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"כשמירון מתחיל לספר את סיפוריו אני ממש מרגיש שאני שם. מספר מופלא ומדריך טיולים מושלם."</p>
+          <div class="author">פיני · טרק חג האורות של מרסבא</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"היה נהדר כמו תמיד. מאורגן טיפ טופ, עשיר בתוכן ובנופים. מחכים להרודיון!"</p>
+          <div class="author">שרית · טרק חג האורות של מרסבא</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"לטייל איתך מירון זה לא פחות ממושלם. הסיפורים, ההסברים, החיבורים והתיזמונים- הכל מתחבר לידי חוויה מיוחדת ביותר. גמני מחכה להרודיון❣️"</p>
+          <div class="author">מיכל · טרק חג האורות של מרסבא</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"מירון, היה נהדר, מעניין, מרתק ומתובל בסיפורים. מסלול בראשיתי ויפהפה והפתעת המנזר היא הדובדבן. צאו לטייל את הסיפור עם מירון."</p>
+          <div class="author">זהר · טרק חג האורות של מרסבא</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"היתה חוויה יחודית מושלמת בכל מובן"</p>
+          <div class="author">רחלי · טרק חג האורות של מרסבא</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"יום הזיכרון הזה היה אחר לגמריי, הזכיר לי את הסיבה שאנחנו כאן ,במקום הלא פשוט הזה, דרך סיפורים שמעולם לא שמעתי על הפלמח ,למירון יש זיכרון לפרטים,יכולת מופלאה לאפיין דמויות ולצטט מילים של שירים , חויה שתזכר ! תודה !"</p>
+          <div class="author">קרן · סיור "לא בניסים נצחנו"</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"דרך מרגשת, שונה ומאוד מיוחדת לחוות את יום הזיכרון ומשמעותו. הסיור הזה ממשיך ללכת איתי מרגע שהתחיל ועד עכשיו. מומלץ מאוד."</p>
+          <div class="author">נירית · סיור "לא בניסים נצחנו"</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"מירון - הענקת לנו חוויה בלתי נשכחת. הדרך לירושלים כבר לא תהיה אותו הדבר אחרי הסיור המרשים והמרגש הזה. ממליץ בחום."</p>
+          <div class="author">מיכאל · Sizmek · סיור "לא בניסים נצחנו"</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"תודה רבה למירון על טיול מרגש ומאוד מעניין. מירון העביר כל סיפור דרך לב שלו וזה נכנס ללב שלנו."</p>
+          <div class="author">אלנה · Sizmek · סיור "לא בניסים נצחנו"</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"מירון העניק לכולנו חוויה חד פעמית. עשרות פעמים הייתי בהדרכות ומעולם לא נהנתי ולמדתי בהנאה שכזו. מירון העניק לכל שאלה תשובה מקצועית, מעמיקה. תודה לך מר מירון היקר שמעביר את ארץ ישראל וההיסטוריה שלה באופן מקצועי ומרתק. יישר כוח."</p>
+          <div class="author">סימה · סיור "הסיפור המטורף המגילות"</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"היה סיור מרתק! מעניין מאד ומירון מקצועי ובעל ידע רחב מאד, עונה לכל שאלה ואכן עמד בהצלחה במשימה וריתק את כולנו בלי יוצא מן הכלל! נהנינו מאד מאד! ממליצה לכם בחום."</p>
+          <div class="author">שרית · סיור "הסיפור המטורף המגילות"</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"תודה על בוקר נפלא. יש לך את הכישרון לספר את הסיפור והצלחת לסחוף אותנו במסע היסטורי מרתק"</p>
+          <div class="author">אביבית · סיור "הסיפור המטורף המגילות"</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"מירון תודה על סיור מרתק! בשילוב מיוחד של ידע ומסתורין הצלחת לסחוף אותנו לתוך ההיסטוריה. מצפה לסיור הבא"</p>
+          <div class="author">יפית · סיור "הסיפור המטורף המגילות"</div>
+        </blockquote>
+      </figure>
+      <figure class="testimonial-slide">
+        <blockquote class="testimonial">
+          <p>"לא אשכח את הסיור המעניין, הסיור הכי טוב עם המדריך הכי מפתיע 😍 ממליצה בחום לכולם."</p>
+          <div class="author">סימה · סיור "הסיפור המטורף המגילות"</div>
+        </blockquote>
+      </figure>
+      </div><!-- /carousel-track -->
+      <div class="carousel-footer">
+        <button type="button" class="carousel-btn carousel-prev" aria-label="ההמלצה הקודמת">&#8249;</button>
+        <span class="carousel-count">1 מתוך 16</span>
+        <button type="button" class="carousel-btn carousel-next" aria-label="ההמלצה הבאה">&#8250;</button>
+        <button type="button" class="carousel-pause">עצירה</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="cat-cta-band">
   <div class="container">
     <h2>נשמע מעניין?</h2>
@@ -219,6 +344,39 @@
 </a>
 
 <script src="/assets/site.js"></script>
+<script>
+// Customer quotes: one at a time. Moves on by itself every 8 seconds; the visitor can stop it,
+// and it stays still for visitors who asked their device to reduce motion.
+(function () {
+  var carousel = document.getElementById('featuredCarousel');
+  if (!carousel) return;
+  var slides = carousel.querySelectorAll('.testimonial-slide');
+  var count = carousel.querySelector('.carousel-count');
+  var pause = carousel.querySelector('.carousel-pause');
+  var current = 0, timer = null, hovering = false;
+  var playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n) {
+    slides[current].classList.remove('active', 'slide-from-right', 'slide-from-left');
+    var direction = n > current ? 'slide-from-right' : 'slide-from-left';
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active', direction);
+    slides.forEach(function (s, i) { s.setAttribute('aria-hidden', i !== current); });
+    count.textContent = (current + 1) + ' מתוך ' + slides.length;
+  }
+  function schedule() {
+    clearInterval(timer);
+    if (playing && !hovering) timer = setInterval(function () { show(current + 1); }, 8000);
+    pause.textContent = playing ? 'עצירה' : 'ניגון';
+  }
+  carousel.querySelector('.carousel-prev').addEventListener('click', function () { show(current - 1); schedule(); });
+  carousel.querySelector('.carousel-next').addEventListener('click', function () { show(current + 1); schedule(); });
+  pause.addEventListener('click', function () { playing = !playing; schedule(); });
+  carousel.addEventListener('mouseenter', function () { hovering = true; schedule(); });
+  carousel.addEventListener('mouseleave', function () { hovering = false; schedule(); });
+  slides.forEach(function (s, i) { s.setAttribute('aria-hidden', i !== 0); });
+  schedule();
+})();
+</script>
 <script>
 (function(){
   document.addEventListener('copy',        function(e){ e.preventDefault(); });
