@@ -405,6 +405,11 @@ nav.main-nav a.active::after {
 .clients-track .client:hover img {
   filter: grayscale(0) opacity(1);
 }
+/* Square and round logos get more height than wide ones, so that all of them look about as big. */
+.clients-track .client img.logo-compact { height: 74px; flex-shrink: 0; }
+.clients-track .client img.logo-wix { height: 38px; }
+/* A logo with pale colors is not faded further. */
+.clients-track .client img.logo-pale { filter: none; }
 @keyframes clients-scroll {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
