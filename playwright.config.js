@@ -31,6 +31,9 @@ export default defineConfig({
     command: `node node_modules/@11ty/eleventy/cmd.cjs --serve --port=${PORT}`,
     url: `http://localhost:${PORT}/index.html`,
     reuseExistingServer: false,
+    // Built as if it were long ago, so that dated tours are always upcoming and the tests don't depend on
+    // the day they run. tests/e2e/booking.spec.js then moves the browser's clock.
+    env: { BOOKING_TODAY: "2000-01-01", PREVIEW_BOOKING: "" },
     timeout: 60_000,
   },
 });

@@ -29,7 +29,7 @@ const paged = () => ({
   suitability: "לכולם",
 });
 
-const dated = () => ({ ...paged(), date: "2026-12-10", time: "18:30", tickchakEvent: "abc123" });
+const dated = () => ({ ...paged(), date: "2026-12-10", time: "18:30", tickchakUrl: "https://tickchak.example/abc123" });
 
 // Pretend that every image exists, except ones with "missing" in the name.
 const options = { imageExists: (src) => !src.includes("missing") };
@@ -57,9 +57,9 @@ describe("valid data", () => {
   });
 
   // The date is announced before registration opens, so the event may not exist in Tickchak yet.
-  test("a date doesn't need a Tickchak event code", () => {
+  test("a date doesn't need a registration address", () => {
     const data = dated();
-    delete data.tickchakEvent;
+    delete data.tickchakUrl;
     assert.deepEqual(errorsFor(data), []);
   });
 
@@ -155,9 +155,11 @@ describe("wrong types and formats", () => {
     });
   }
 
-  test("a Tickchak code typed as a bare number is rejected, because leading zeros would be lost", () => {
-    assertOneError({ ...dated(), tickchakEvent: 123 }, "tickchakEvent", /quotes/);
-  });
+  for (const tickchakUrl of ["abc123", "tickchak.example/a", "http://tickchak.example/a", "javascript:alert(1)", 123]) {
+    test(`registration address ${tickchakUrl} is rejected`, () => {
+      assertOneError({ ...dated(), tickchakUrl }, "tickchakUrl", /https/);
+    });
+  }
 
   test("soldOut must be true or false", () => {
     assertOneError({ ...dated(), soldOut: "no" }, "soldOut", /must be true or false/);
@@ -166,8 +168,12 @@ describe("wrong types and formats", () => {
 
 describe("date rules", () => {
   test("a dated tour needs its own page", () => {
-    const data = { ...card(), date: "2026-12-10", time: "18:30", tickchakEvent: "abc" };
+    const data = { ...card(), date: "2026-12-10", time: "18:30" };
     assertOneError(data, "date", /hasPage: true/);
+  });
+
+  test("a registration address needs a date", () => {
+    assertOneError({ ...paged(), tickchakUrl: "https://tickchak.example/a" }, "tickchakUrl", /needs a date/);
   });
 
   test("soldOut: true needs a date", () => {

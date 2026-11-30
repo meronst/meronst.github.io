@@ -58,7 +58,7 @@ The file name is the slug: `src/tours/mar-saba.md` → `/tours/mar-saba.html`. T
 | `gallery` (list of `src`, `alt`) | optional | |
 | `bring` (list), `suitability` | if `hasPage` | "what to know" |
 | `date`, `time` | optional, together | an open date; needs `hasPage: true` |
-| `tickchakUrl` | optional | address of the tour's registration page on Tickchak; needs a `date`. Replaces today's `tickchakEvent` in S8 |
+| `tickchakUrl` | optional | full `https://` address of the tour's registration page on Tickchak; needs a `date`. S8 also checks that the address is on Tickchak's domain |
 | `soldOut` | optional, default `false` | needs a date |
 
 Validation fails the build when:
@@ -105,7 +105,8 @@ sales through a direct Tickchak link, so don't publish or share the event link b
 
 Order of precedence: past, then sold out, then coming soon, then open. A tour with `hasPage: false` is outside this table.
 
-Until S7, the booking box knows only two messages: "No date", and "Coming soon" for any tour with a date.
+The build works out the state in `lib/booking-state.js`. To look at the open state on your own computer, build with
+`PREVIEW_BOOKING=1`; `BOOKING_TODAY=YYYY-MM-DD` builds as if that were today. A test fails if a workflow mentions either.
 
 - **Past without a daily rebuild:** the build sets the state using the `Asia/Jerusalem` date. A small script on the
   tour and featured pages checks the date again in the browser, so the page changes on time even if nothing is

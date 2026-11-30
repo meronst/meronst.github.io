@@ -15,6 +15,13 @@ npm run rtl-check
 npm run test:e2e   # browser tests
 ```
 
+To see the booking box with the registration button on your own computer (the live settings stay closed),
+set this before `npm run serve`, and give the tour file a `date` and a `tickchakUrl`:
+
+```powershell
+$env:PREVIEW_BOOKING = "1"
+```
+
 E2E tests need a browser. On Windows, use the installed Edge instead of downloading one:
 
 ```powershell

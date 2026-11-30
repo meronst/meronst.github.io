@@ -1,18 +1,28 @@
 {#
-  The booking box: where a visitor registers for the tour.
-  For now it has two messages: no date yet, or a date whose registration hasn't opened.
-  The other states (open, sold out, past) arrive with S7, and the Tickchak widget with S8.
+  The booking box: where a visitor registers for the tour. "booking" is the state worked out by the build
+  (lib/booking-state.js). Only the "open" state contains the registration link, which leads to Tickchak's page.
+  While the date can still pass, the box also carries what to show afterwards (assets/booking-date.js).
 #}
-<section class="booking-box" id="booking" aria-labelledby="booking-title">
+{%- set upcoming = booking != "no-date" and booking != "past" %}
+<section class="booking-box" id="booking" aria-labelledby="booking-title" data-state="{{ booking }}"{% if upcoming %} data-tour-date="{{ date }}"{% endif %}>
   <h2 id="booking-title">{{ strings.booking.title }}</h2>
-  {%- if date %}
-  <p class="booking-status">{{ strings.booking.comingSoon }}</p>
-  <p>{{ strings.booking.comingSoonHelp }}</p>
-  {%- else %}
-  <p class="booking-status">{{ strings.booking.noDate }}</p>
-  <p>{{ strings.booking.noDateHelp }}</p>
+  <div class="booking-content">
+    {%- if booking == "open" %}
+    <a class="btn btn-dark booking-register" href="{{ tickchakUrl }}">{{ strings.booking.register }}</a>
+    <p>{{ strings.booking.openHelp }}</p>
+    <a class="booking-form-link" href="{{ site.contactUrl }}">{{ strings.booking.contactForm }}</a>
+    {%- else %}
+    {%- set message = strings.booking.states[booking] %}
+    <p class="booking-status">{{ message.status }}</p>
+    <p>{{ message.help }}</p>
+    {% include "booking-contact.njk" %}
+    {%- endif %}
+  </div>
+  {%- if upcoming %}
+  <template class="booking-past">
+    <p class="booking-status">{{ strings.booking.states.past.status }}</p>
+    <p>{{ strings.booking.states.past.help }}</p>
+    {% include "booking-contact.njk" %}
+  </template>
   {%- endif %}
-  {#- urlencode makes the Hebrew text safe to put inside a web address. #}
-  <a class="btn btn-dark booking-whatsapp" href="{{ site.whatsappUrl }}?text={{ (strings.booking.whatsappText + ' ' + title) | urlencode }}" target="_blank" rel="noopener">{{ strings.booking.whatsapp }}</a>
-  <a class="booking-form-link" href="{{ site.contactUrl }}">{{ strings.booking.contactForm }}</a>
 </section>
