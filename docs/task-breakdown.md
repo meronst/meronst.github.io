@@ -49,7 +49,7 @@ data file to a checked, built tour page. The slice stops at the build because th
 - All eight current cards come from data files, in today's order and with today's text and images.
 - A `hasPage: true` card links to its page; the others link to the contact form.
 - The tour count in both descriptions is calculated.
-- The copy, right-click and keyboard blocking is gone.
+- The featured page keeps the copy, right-click and keyboard blocking; tour pages have none (changed 30/11/2026).
 - The sitemap keeps today's URLs and adds every tour page.
 - The old root `featured.html` and `sitemap.xml` are removed. Cards added on `main` meanwhile are included.
 

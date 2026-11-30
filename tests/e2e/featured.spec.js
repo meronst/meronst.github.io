@@ -35,18 +35,26 @@ test("the featured page has no automatically detectable accessibility problems",
   expect(problems).toEqual([]);
 });
 
-test("copying, right-clicking and selecting text work", async ({ page }) => {
+// The featured page blocks copying, as the hand-written page did. Tour pages don't (tour.spec.js).
+test("copying, right-clicking, selecting text and the copy and print keys are blocked", async ({ page }) => {
   await page.goto(PATH);
   const result = await page.evaluate(() => {
     const target = document.querySelector(".tour-card h2");
     // dispatchEvent returns false if a script cancelled the event.
-    const allowed = ["copy", "cut", "contextmenu", "selectstart", "keydown"].map((type) =>
-      target.dispatchEvent(new Event(type, { bubbles: true, cancelable: true })),
-    );
-    return { allowed, userSelect: getComputedStyle(target).userSelect };
+    const send = (event) => target.dispatchEvent(event);
+    const key = (init) => send(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init }));
+    return {
+      mouse: ["copy", "cut", "contextmenu"].map((type) => send(new Event(type, { bubbles: true, cancelable: true }))),
+      shortcuts: [{ key: "c", ctrlKey: true }, { key: "p", metaKey: true }].map(key),
+      // Keys that people need to move around the page must keep working.
+      navigation: ["Tab", "Enter", " ", "ArrowDown"].map((name) => key({ key: name })),
+      userSelect: getComputedStyle(target).userSelect,
+    };
   });
-  expect(result.allowed).toEqual([true, true, true, true, true]);
-  expect(result.userSelect).not.toBe("none");
+  expect(result.mouse).toEqual([false, false, false]);
+  expect(result.shortcuts).toEqual([false, false]);
+  expect(result.navigation).toEqual([true, true, true, true]);
+  expect(result.userSelect).toBe("none");
 });
 
 test("the quotes move on request, and can be paused and played", async ({ page }) => {

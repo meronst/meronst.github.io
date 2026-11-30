@@ -203,5 +203,5 @@ instant: it waits for the checks and the deploy.
 ## 11. Decisions made at approval (27/11/2026)
 | # | Question | Decision |
 |---|---|---|
-| 1 | `tours/featured.html` blocks copy, right-click and some keys, including print. Do generated pages do the same? | **No.** Tour pages don't block them, and the generated featured page drops the blocking: buyers need to copy the meeting point and print, and blocking keys can hurt accessibility. |
+| 1 | `tours/featured.html` blocks copy, right-click and some keys, including print. Do generated pages do the same? | **Only the featured page** (changed 30/11/2026; before that, neither). Tour pages don't block them: buyers need to copy the meeting point and print. The featured page keeps the blocking of the page it replaces (`assets/featured-copy-block.js`). Keys used to move around the page keep working. |
 | 2 | How are tour data changes published after v3.0? | Short `content/<slug>` branch with a PR straight into `main`, without a version branch, then sync into any open release branch. |

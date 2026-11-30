@@ -20,5 +20,5 @@ properties; docs and ADRs updated in the same PR; secrets only in .env.
 - Online payment is for open public tours only; organizations get the quote/contact path.
 - After v3.0 is released, tour data changes go on a short `content/<slug>` branch with a PR straight into `main`, then are synced into any open release branch. These PRs don't need a Jira key; the other pre-merge checks still run.
 - Until the release: a card added to `tours/featured.html` on `main` must also become a tour data file on the release branch.
-- No copy, right-click or keyboard blocking on tour pages or the generated featured page.
+- No copy, right-click or keyboard blocking on tour pages. The featured page does block them (`assets/featured-copy-block.js`, decided 30/11/2026).
 - Line endings: `.gitattributes` forces LF (added on release/v3.0, 27/11/2026). It reaches main with the v3.0 release.

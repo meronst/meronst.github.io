@@ -79,9 +79,11 @@ test("all the customer quotes are there, with the first one showing", () => {
   assert.match(page, /<script src="\/assets\/carousel\.js"><\/script>/);
 });
 
-test("copying, right-clicking and the keyboard are not blocked", () => {
-  const script = read(site, "assets/carousel.js");
-  assert.doesNotMatch(page + script, /preventDefault|userSelect|user-select|contextmenu|oncopy/i);
+test("the featured page blocks copying, and no tour page does", () => {
+  const blocker = '<script src="/assets/featured-copy-block.js"></script>';
+  assert.ok(page.includes(blocker));
+  assert.ok(existsSync(join(site, "assets", "featured-copy-block.js")));
+  assert.ok(!read(site, "tours/mar-saba.html").includes("featured-copy-block"));
 });
 
 // Regression test for MT-18: both descriptions said "7 tours" when there were 8 cards.
