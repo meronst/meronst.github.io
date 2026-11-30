@@ -64,6 +64,16 @@ Validation fails the build when:
 - a referenced image doesn't exist;
 - `order` is used twice, or a slug is `featured`, `companies`, `events`, `seniors` or `youth`.
 
+Formats:
+- `date` is a real calendar day written `YYYY-MM-DD` (pages display it as dd/MM/yyyy). `time` is `HH:MM`, 24-hour.
+- `order` is a whole number from 1. `hasPage` and `soldOut` are `true` or `false`. Text and lists can't be empty.
+- `tickchakEvent` is text. A code made only of digits needs quotes, or leading zeros would be lost.
+- An image path starts with `/images/` and matches the file's upper and lower case (the web server cares, Windows doesn't).
+
+The check (`lib/validate-tours.js`) runs before every build, including each rebuild of `npm run serve`, and lists
+all problems at once. It and Eleventy read YAML without a date type: the default reader would silently turn
+`2026-02-30` into 2 March, so dates stay text.
+
 All eight current cards become data files. Seven stay `hasPage: false`. The pilot, Mar Saba, gets `hasPage: true`.
 This keeps one source for the featured page. The card count in its description is then calculated; today it still
 says 7 although there are 8 cards.

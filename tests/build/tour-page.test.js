@@ -21,6 +21,13 @@ hasPage: true
 description: 'תיאור "><script>alert(2)</script>'
 meetingPoint: '<img src=x onerror=alert(3)>'
 difficulty: קל
+distance: קצר
+ages: לכולם
+route:
+  - תחנה
+bring:
+  - מים
+suitability: לכולם
 ---
 ## כותרת בסיפור
 
@@ -66,8 +73,8 @@ test("the story is rendered from Markdown, with raw HTML kept as text", () => {
   assert.match(html, /&lt;script&gt;alert\(4\)/);
 });
 
-test("only the detail chips that have a value are shown", () => {
-  assert.equal(html.match(/class="tour-chip"/g).length, 2);
+test("all four detail chips are shown", () => {
+  assert.equal(html.match(/class="tour-chip"/g).length, 4);
 });
 
 test("the page is Hebrew, right to left, with its own address", () => {
