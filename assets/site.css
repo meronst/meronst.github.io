@@ -405,6 +405,11 @@ nav.main-nav a.active::after {
 .clients-track .client:hover img {
   filter: grayscale(0) opacity(1);
 }
+/* Square and round logos get more height than wide ones, so that all of them look about as big. */
+.clients-track .client img.logo-compact { height: 74px; flex-shrink: 0; }
+.clients-track .client img.logo-wix { height: 38px; }
+/* A logo with pale colors is not faded further. */
+.clients-track .client img.logo-pale { filter: none; }
 @keyframes clients-scroll {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -705,6 +710,28 @@ nav.main-nav a.active::after {
 }
 .about-method h3 { color: var(--gold); margin-bottom: 10px; font-size: 26px; }
 .about-method p { font-size: 18px; line-height: 1.6; }
+
+/* ---------- Breadcrumb (the way back from a tours category page) ---------- */
+.breadcrumb ol {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 4px; list-style: none; margin: 0; padding: 0;
+  font-size: 16px; color: var(--cream);
+}
+.breadcrumb li { display: flex; align-items: center; gap: 4px; }
+/* In right-to-left text the browser mirrors this arrow, so it points left, from "trips" to the current page. */
+.breadcrumb li + li::before { content: '\203A'; font-size: 20px; opacity: 0.7; margin-inline-end: 8px; }
+/* The padding makes the link big enough to tap with a finger (at least 44px high). */
+.breadcrumb a {
+  display: inline-block; padding-block: 10px; padding-inline: 10px;
+  color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;
+}
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb [aria-current="page"] { opacity: 0.9; }
+.hero .breadcrumb { margin-block-end: 12px; }
+.breadcrumb-light ol { color: var(--ink); }
+.breadcrumb-light a { color: var(--wine); }
+.breadcrumb-light a:hover { color: var(--ink); }
+.breadcrumb-light { margin-block-end: 20px; }
 
 /* ---------- Testimonials ---------- */
 .testimonials { background: var(--ink); color: var(--cream); }

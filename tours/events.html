@@ -54,6 +54,12 @@
 <!-- Hero -->
 <section class="hero hero-short" style="background-image: linear-gradient(135deg, rgba(44,24,16,0.82) 0%, rgba(139,45,31,0.62) 100%), url('/images/tours/hero-tours.jpg'); min-height: 42vh; padding: 110px 0 44px;">
   <div class="container">
+    <nav class="breadcrumb" aria-label="מיקום באתר">
+      <ol>
+        <li><a href="/tours.html">טיולים</a></li>
+        <li aria-current="page">אירועים</li>
+      </ol>
+    </nav>
     <h1 style="font-size: clamp(26px, 5vw, 52px); margin-bottom: 28px;">אירועים · שמחות משפחתיות · ימים מיוחדים</h1>
     <div class="hero-ctas">
       <a href="../tours.html#contact" class="btn btn-primary">בואו נדבר</a>
@@ -219,18 +225,15 @@
 
   function goTo(n, dir) {
     var enterClass = dir === 'left' ? 'slide-from-left' : 'slide-from-right';
-    slides[cur].classList.remove('active');
+    slides[cur].classList.remove('active', 'slide-from-right', 'slide-from-left');
     dots[cur].classList.remove('active');
     cur = (n + total) % total;
     slides[cur].classList.add(enterClass);
     slides[cur].classList.add('active');
     dots[cur].classList.add('active');
-    slides[cur].addEventListener('animationend', function() {
-      slides[cur].classList.remove(enterClass);
-    }, { once: true });
   }
 
-  function start() { timer = setInterval(function(){ goTo(cur + 1, 'right'); }, 5000); }
+  function start() { clearInterval(timer); timer = setInterval(function(){ goTo(cur + 1, 'right'); }, 5000); }
   function reset() { clearInterval(timer); start(); }
 
   carousel.querySelector('.carousel-prev').addEventListener('click', function(){ goTo(cur - 1, 'left'); reset(); });
