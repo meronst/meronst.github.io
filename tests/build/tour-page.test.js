@@ -73,6 +73,7 @@ tickchakEvent: abc123
 let workDir;
 let html;
 let fullHtml;
+let plainHtml;
 
 // The position of a piece of text in a page, failing if it isn't there.
 function position(page, text) {
@@ -93,6 +94,12 @@ before(() => {
   cpSync(join(root, "src"), workDir, { recursive: true });
   writeFileSync(join(workDir, "tours", "fixture.md"), fixture);
   writeFileSync(join(workDir, "tours", "full.md"), fullFixture);
+  // The same tour with a date but no route and no Tickchak event code.
+  const plainFixture = fullFixture
+    .replace("order: 100", "order: 101")
+    .replace("route:\n  - תחנה\n", "")
+    .replace("tickchakEvent: abc123\n", "");
+  writeFileSync(join(workDir, "tours", "plain.md"), plainFixture);
   const outDir = mkdtempSync(join(tmpdir(), "meron-tours-tour-"));
   try {
     const eleventy = join(root, "node_modules", "@11ty", "eleventy", "cmd.cjs");
@@ -101,6 +108,7 @@ before(() => {
     });
     html = readFileSync(join(outDir, "tours", "fixture.html"), "utf8");
     fullHtml = readFileSync(join(outDir, "tours", "full.html"), "utf8");
+    plainHtml = readFileSync(join(outDir, "tours", "plain.html"), "utf8");
   } finally {
     rmSync(outDir, { recursive: true, force: true });
   }
@@ -154,6 +162,12 @@ test("all the sections appear, with the booking box first (right under the title
 test("the route and the packing list are lists, with hostile text kept as text", () => {
   assert.match(html, /<ol class="tour-route">\s*<li>תחנה &lt;script&gt;alert\(5\)&lt;\/script&gt;<\/li>\s*<li>תחנה שנייה<\/li>\s*<\/ol>/);
   assert.match(html, /<ul>\s*<li>מים<\/li>\s*<\/ul>/);
+});
+
+test("a tour without a route has no route section, and a date works without a Tickchak code", () => {
+  assert.doesNotMatch(plainHtml, /route-title|tour-route|מסלול היום/);
+  assert.match(plainHtml, /<bdi>10\/12\/2026<\/bdi>/);
+  assert.match(plainHtml, /ההרשמה תיפתח בקרוב/);
 });
 
 test("the gallery loads lazily, and is left out completely when a tour has none", () => {

@@ -50,6 +50,19 @@ describe("valid data", () => {
     assert.deepEqual(errorsFor(dated()), []);
   });
 
+  test("a tour with a page can leave out the route, when the story already describes the day", () => {
+    const data = paged();
+    delete data.route;
+    assert.deepEqual(errorsFor(data), []);
+  });
+
+  // The date is announced before registration opens, so the event may not exist in Tickchak yet.
+  test("a date doesn't need a Tickchak event code", () => {
+    const data = dated();
+    delete data.tickchakEvent;
+    assert.deepEqual(errorsFor(data), []);
+  });
+
   test("the optional fields pass", () => {
     const data = {
       ...dated(),
@@ -70,7 +83,7 @@ describe("missing fields", () => {
     });
   }
 
-  for (const field of ["description", "meetingPoint", "difficulty", "distance", "ages", "route", "bring", "suitability"]) {
+  for (const field of ["description", "meetingPoint", "difficulty", "distance", "ages", "bring", "suitability"]) {
     test(`a tour with a page needs ${field}`, () => {
       const data = paged();
       delete data[field];
@@ -93,12 +106,6 @@ describe("missing fields", () => {
     delete noTime.time;
     assertOneError(noTime, "time", /is required with a date/);
     assertOneError({ ...paged(), time: "18:30" }, "date", /is required with a time/);
-  });
-
-  test("a date needs a Tickchak event code", () => {
-    const data = dated();
-    delete data.tickchakEvent;
-    assertOneError(data, "tickchakEvent", /is required with a date/);
   });
 });
 

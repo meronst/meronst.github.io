@@ -51,11 +51,11 @@ The file name is the slug: `src/tours/mar-saba.md` → `/tours/mar-saba.html`. T
 | `description` | if `hasPage` | meta description |
 | `ogImage` | optional | defaults to `image.src` |
 | `meetingPoint`, `difficulty`, `distance`, `ages` | if `hasPage` | detail chips |
-| `route` (list) | if `hasPage` | route of the day |
+| `route` (list) | optional | route of the day; without it the page has no route section |
 | `gallery` (list of `src`, `alt`) | optional | |
 | `bring` (list), `suitability` | if `hasPage` | "what to know" |
 | `date`, `time` | optional, together | an open date; needs `hasPage: true` |
-| `tickchakEvent` | with a date | Tickchak event code |
+| `tickchakEvent` | optional | Tickchak event code. A date can be published before the event exists; S8 decides what the Open state needs |
 | `soldOut` | optional, default `false` | needs a date |
 
 Validation fails the build when:
