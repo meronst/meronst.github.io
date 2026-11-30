@@ -1,6 +1,6 @@
 # ADR 0001 — Ticketing and payment provider: Tickchak
 
-Status: accepted, 27/11/2026
+Status: accepted, 27/11/2026. The provider stands; [ADR 0003](0003-booking-by-link.md) replaces the embedded script with a link
 
 ## Context
 v3.0 adds online registration + payment for open public tours. The site is static (GitHub Pages), so checkout must be

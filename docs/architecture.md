@@ -1,9 +1,9 @@
 # meron.tours v3.0 — Architecture
 
-Status: approved, 27/11/2026
+Status: approved, 27/11/2026. Changed 30/11/2026: booking by link
 
 Implements [requirements.md](requirements.md). Decisions: [ADR 0001](decisions/0001-ticketing-provider.md) (Tickchak),
-[ADR 0002](decisions/0002-tour-page-generator.md) (Eleventy + GitHub Actions).
+[ADR 0002](decisions/0002-tour-page-generator.md) (Eleventy + GitHub Actions), [ADR 0003](decisions/0003-booking-by-link.md) (booking by link).
 
 ## 1. Components
 ```
@@ -11,7 +11,7 @@ src/tours/<slug>.md ─┐
 src templates ───────┼─► validate ─► Eleventy build ─► _site/ ─► GitHub Actions ─► GitHub Pages (meron.tours)
 existing pages ──────┘   (fails on bad data)          (only listed files)
 
-Visitor's browser ─► tour page ─► Tickchak widget (registration + payment, hosted by Tickchak)
+Visitor's browser ─► tour page ─► link to the Tickchak page (registration + payment)
                                └► Google Form link (waiting list, only when sold out)
 ```
 
@@ -55,7 +55,7 @@ The file name is the slug: `src/tours/mar-saba.md` → `/tours/mar-saba.html`. T
 | `gallery` (list of `src`, `alt`) | optional | |
 | `bring` (list), `suitability` | if `hasPage` | "what to know" |
 | `date`, `time` | optional, together | an open date; needs `hasPage: true` |
-| `tickchakEvent` | optional | Tickchak event code. A date can be published before the event exists; S8 decides what the Open state needs |
+| `tickchakUrl` | optional | address of the tour's registration page on Tickchak; needs a `date`. Replaces today's `tickchakEvent` in S8 |
 | `soldOut` | optional, default `false` | needs a date |
 
 Validation fails the build when:
@@ -67,7 +67,8 @@ Validation fails the build when:
 Formats:
 - `date` is a real calendar day written `YYYY-MM-DD` (pages display it as dd/MM/yyyy). `time` is `HH:MM`, 24-hour.
 - `order` is a whole number from 1. `hasPage` and `soldOut` are `true` or `false`. Text and lists can't be empty.
-- `tickchakEvent` is text. A code made only of digits needs quotes, or leading zeros would be lost.
+- `tickchakUrl` is an `https://` address on Tickchak's domain, so a mistyped or foreign address fails the build. S8 takes the
+  exact domain from the first real page.
 - An image path starts with `/images/` and matches the file's upper and lower case (the web server cares, Windows doesn't).
 
 The check (`lib/validate-tours.js`) runs before every build, including each rebuild of `npm run serve`, and lists
@@ -85,17 +86,17 @@ says 7 although there are 8 cards.
 | `cancellationPolicyFinal` | `false` while the policy is a placeholder |
 | `waitlist` | `google-form` or `tickchak`, plus the form URL |
 
-**Sales guard:** the production build includes the Tickchak widget only if both `salesOpen` and
+**Sales guard:** the production build includes the Tickchak registration link only if both `salesOpen` and
 `cancellationPolicyFinal` are true. Otherwise the booking box says registration will open soon. A local preview flag
-shows the widget for testing; the deploy workflow never sets it. This guard controls only our site: it can't stop
+shows the link for testing; the deploy workflow never sets it. This guard controls only our site: it can't stop
 sales through a direct Tickchak link, so don't publish or share the event link before then.
 
 ## 5. Booking box states
 | State | When | Booking box | Featured card |
 |---|---|---|---|
 | No date | no `date` | "next date" message + WhatsApp/contact link | no date, no badge |
-| Coming soon | open date, sales guard off | "registration opens soon" + contact link | date, no badge |
-| Open | open date, guard on | Tickchak widget | date + "להרשמה" |
+| Coming soon | open date, and the sales guard is off or there is no `tickchakUrl` | "registration opens soon" + contact link | date, no badge |
+| Open | open date, `tickchakUrl`, guard on | "להרשמה" button to Tickchak | date + "להרשמה" |
 | Sold out | `soldOut: true` | "אזלו המקומות" + waiting list | date + "אזלו המקומות" |
 | Past | today is after `date` | "הסיור התקיים…" + contact link | no date, no badge |
 
@@ -106,22 +107,20 @@ Until S7, the booking box knows only two messages: "No date", and "Coming soon" 
 - **Past without a daily rebuild:** the build sets the state using the `Asia/Jerusalem` date. A small script on the
   tour and featured pages checks the date again in the browser, so the page changes on time even if nothing is
   redeployed. Without JavaScript the visitor sees the state from the last build. We don't rely on a scheduled workflow.
-- If Tickchak shows sold out by itself, that also works while `soldOut` is still false. We have not confirmed this.
-- With a native Tickchak waiting list, the sold-out state keeps whatever Tickchak needs to show it. The exact form
-  depends on the §8 check.
-- A new date for a past tour: update `date`, `time` and `tickchakEvent`, and reset `soldOut`. The URL stays the same.
+- While `soldOut` is still false, a visitor who follows the button sees whatever Tickchak shows for a full event. We have
+  not confirmed what that is.
+- With a native Tickchak waiting list, the sold-out state links to it. The exact form depends on the §8 check.
+- A new date for a past tour: update `date`, `time` and `tickchakUrl`, and reset `soldOut`. The URL stays the same.
 
 ## 6. External interfaces
 No API or database of our own.
 
-**Tickchak widget**
-- All embed code lives in one include (`booking-box`), keyed by `tickchakEvent`.
-- The exact markup is **not confirmed**. Tickchak's WordPress plugin names `tickchak.co.il/form.loader.js` and an event
-  code, but that URL returned 404 to our page fetcher. Take the embed code from a test event in Meron's Tickchak account
-  before building the booking box. Confirm it supports inline display and delayed loading.
-- Loaded only in the Open state (and sold out, if needed), after the main content, so it doesn't delay first paint.
-- If it doesn't load, the box still offers a contact link, plus a direct Tickchak link if the event has one.
-- It is a third-party script on our page. It goes on no other pages.
+**Tickchak registration page**
+- A plain link in the booking box (one include, `booking-box`), built from `tickchakUrl`. It opens in the same tab, so
+  the back button returns to the tour.
+- The box says that registration and payment happen on Tickchak's page.
+- No Tickchak script or frame on any page.
+- The page's address works for anyone who has it, whatever our sales guard says (§4).
 
 **Waiting list (fallback):** a link to one Google Form (name, phone, number of places, tour). It shows a purpose line:
 the details are used only to offer freed places, and are deleted after the tour date. Meron turns on the form's email
@@ -140,8 +139,8 @@ installed locally.
 | Secret scan | gitleaks |
 | Lint | JavaScript and generated HTML |
 | Unit | validation, booking states, date boundaries, escaping, RTL checker |
-| Build | production build; required files present, existing pages unchanged, internal links and sitemap valid, no widget while the sales guard is off |
-| E2E | Playwright, `he-IL`, phone and desktop; automated accessibility checks; Tickchak replaced by a stub. Smoke for release PRs, full for `main` |
+| Build | production build; required files present, existing pages unchanged, internal links and sitemap valid, no registration link while the sales guard is off |
+| E2E | Playwright, `he-IL`, phone and desktop; automated accessibility checks; the Tickchak link is checked but not followed. Smoke for release PRs, full for `main` |
 
 Differences from the dev-workflow gate: no database integration tests and no type check (plain JavaScript, no
 database). `assets/site.css` already has physical left/right declarations, so the RTL check starts with new and changed
@@ -150,7 +149,7 @@ hand-written pages are not held to them. The accessibility check skips the heade
 
 **Placeholders:** unfinished tour text is marked `[להשלמה]`. A PR into `main` fails while a published page still
 contains the marker; `deploy.yml` must run the same check (S11). Automated checks don't prove IS 5568 compliance: the pilot also gets a manual keyboard, screen reader and
-phone check, including the real Tickchak widget.
+phone check, including the way to the real Tickchak page and back.
 
 **Ruleset:** `pre-merge gate` requires all seven checks. It targets `release/**` from S2. `main` is added at the v3.0
 release, once the workflow is on `main`: before that, a hotfix PR into `main` would wait for checks that never run.
@@ -169,7 +168,7 @@ Until the release, `main` keeps deploying as today. **A card added to `tours/fea
 also be added as a tour data file on the release branch.**
 
 ## 8. Publishing a tour
-1. Create the event in Tickchak.
+1. Create the event's registration page in Tickchak.
 2. Add or edit `src/tours/<slug>.md` and its images.
 3. Open a PR. After the checks pass and it is merged to `main`, the site deploys.
 
@@ -184,7 +183,7 @@ instant: it waits for the checks and the deploy.
   the hero". From 900px wide, the box moves to a side column that stays in view, and the button is hidden.
 - **Way back:** each tour page has the same breadcrumb as the category pages: טיולים › מיוחדים › the tour.
 - **SEO:** unique title, description, canonical URL and Open Graph image per tour page; sitemap generated.
-- **Performance:** sized, compressed images; lazy gallery; delayed Tickchak script.
+- **Performance:** sized, compressed images; lazy gallery; no Tickchak code on our pages.
 - **Privacy:** meron.tours stores no booking data. No secrets are needed to build; the deploy uses GitHub's built-in
   token with only the Pages permissions it needs.
 

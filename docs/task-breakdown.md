@@ -1,6 +1,6 @@
 # meron.tours v3.0 — Task breakdown
 
-Status: approved, 28/11/2026
+Status: approved, 28/11/2026. Changed 30/11/2026: S7, S8, S10, M2 and M3 follow booking by link ([ADR 0003](decisions/0003-booking-by-link.md))
 
 The Jira epic and its issues, created in project MT on 28/11/2026. Jira is the source of truth for their status.
 
@@ -58,14 +58,14 @@ data file to a checked, built tour page. The slice stops at the build because th
 - The five states and their precedence match architecture §5, on the tour page and the featured card.
 - Unit tests cover the day of the tour and the day after, in `Asia/Jerusalem`.
 - The browser check switches an already-built page to Past.
-- The widget is absent unless `salesOpen` and `cancellationPolicyFinal` are both true. A build test proves it, and the
+- The registration link is absent unless `salesOpen` and `cancellationPolicyFinal` are both true. A build test proves it, and the
   deploy workflow can't set the preview flag.
 
-**S8. Tickchak booking box** (`booking`, `slice-3`) — blocked by M2
-- The embed code from the test event lives in one include, keyed by `tickchakEvent`.
-- It loads after the main content; if it fails, the contact link still shows.
-- No other page loads the script. E2E tests use a stub.
-- A manual check with the test event on a phone: inline display, Hebrew, payment methods offered.
+**S8. Tickchak registration link** (`booking`, `slice-3`) — needs M2
+- `tickchakUrl` replaces `tickchakEvent`; a bad address stops the build, with unit tests.
+- In the Open state, the booking box shows a "להרשמה" button to that address and says payment happens on Tickchak's page.
+- No page loads a Tickchak script or frame. A build test proves it.
+- A manual check on a phone with the real page: the way there and back, Hebrew, payment methods offered.
 
 **S9. Sold out and waiting list** (`booking`, `slice-3`) — blocked by M3
 - `soldOut: true` shows "אזלו המקומות" on the page and the card.
@@ -75,9 +75,9 @@ data file to a checked, built tour page. The slice stops at the build because th
 ### Slice 4 — ready to release
 **S10. Accessibility and performance pass** (`quality`, `slice-4`)
 - Automated accessibility checks pass on generated pages.
-- A manual keyboard, screen reader and phone check against IS 5568 / WCAG 2.1 AA, including the real widget, is
+- A manual keyboard, screen reader and phone check against IS 5568 / WCAG 2.1 AA, including the way to the real Tickchak page and back, is
   recorded. Each failure gets a bug ticket.
-- On a phone, booking is reachable from the hero; gallery images load lazily; the widget doesn't delay first paint.
+- On a phone, booking is reachable from the hero; gallery images load lazily.
 
 **S11. Deploy workflow and release preparation** (`release`, `slice-4`)
 - `deploy.yml` tests, builds and deploys on a push to `main`.
@@ -89,8 +89,8 @@ data file to a checked, built tour page. The slice stops at the build because th
 | ID | Task | Needed for |
 |---|---|---|
 | M1 | Mar Saba content: story, route, meeting point, difficulty, distance, ages, what to bring, suitability, photos with alt text | S3 (first draft), S5 |
-| M2 | Create a Tickchak test event and send its embed code and event code | S8 |
-| M3 | Check Tickchak: native waiting list, sold-out display. If no waiting list, create the Google Form | S9 |
+| M2 | Create a registration page on Tickchak (a test event is enough) and send its address | S8 |
+| M3 | Check Tickchak: native waiting list, what a full event's page shows. If no waiting list, create the Google Form | S9 |
 | M4 | Receipt and terminal: check with Tickchak and the accountant. A bad answer reopens ADR 0001, so check before S8 | opening sales |
 | M5 | Final refund/cancellation text, checked against consumer protection law | opening sales |
 
