@@ -23,6 +23,9 @@ $env:E2E_CHANNEL = "msedge"
 
 Every PR into `release/**` runs the pre-merge gate (`.github/workflows/pre-merge.yml`).
 
+Each tour is one file in `src/tours/`; the fields and their formats are in `docs/architecture.md` §3.
+The build stops and lists every problem (file and field) if a tour file is wrong.
+
 A new public file or folder must be added to `lib/copy-list.js`, or it won't be published.
 `images/`, `assets/` and `fonts/` are copied whole, so keep drafts and original photos out of them.
 `main` still publishes the repository files directly; the generated build goes live with the v3.0 release.
