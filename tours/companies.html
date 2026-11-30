@@ -262,18 +262,15 @@
 
   function goTo(n, dir) {
     var enterClass = dir === 'left' ? 'slide-from-left' : 'slide-from-right';
-    slides[cur].classList.remove('active');
+    slides[cur].classList.remove('active', 'slide-from-right', 'slide-from-left');
     dots[cur].classList.remove('active');
     cur = (n + total) % total;
     slides[cur].classList.add(enterClass);
     slides[cur].classList.add('active');
     dots[cur].classList.add('active');
-    slides[cur].addEventListener('animationend', function() {
-      slides[cur].classList.remove(enterClass);
-    }, { once: true });
   }
 
-  function start() { timer = setInterval(function(){ goTo(cur + 1, 'right'); }, 5000); }
+  function start() { clearInterval(timer); timer = setInterval(function(){ goTo(cur + 1, 'right'); }, 5000); }
   function reset() { clearInterval(timer); start(); }
 
   carousel.querySelector('.carousel-prev').addEventListener('click', function(){ goTo(cur - 1, 'left'); reset(); });
