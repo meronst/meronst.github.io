@@ -21,7 +21,16 @@
     "distance": "אורך המסלול",
     "ages": "גילאים",
     "story": "הסיפור",
-    "contact": "לפרטים והזמנה"
+    "date": "תאריך",
+    "time": "שעה",
+    "route": "מסלול היום",
+    "gallery": "תמונות",
+    "know": "כדאי לדעת",
+    "bring": "מה להביא",
+    "suitability": "למי הסיור מתאים",
+    "cancellation": "מדיניות ביטולים",
+    "cancellationPlaceholder": "מדיניות הביטולים תפורסם לפני פתיחת ההרשמה.",
+    "privateGroup": "קבוצה פרטית? לבקשת הצעת מחיר"
   },
   "footer": {
     "facebook": "פייסבוק",
@@ -29,5 +38,21 @@
     "whatsappGroup": "קבוצת הווטסאפ",
     "openWhatsapp": "פתח וואטסאפ",
     "copyright": "© מירון שטטר • מורה דרך ומרצה • meron.tours"
+  },
+  "breadcrumb": {
+    "label": "מיקום באתר",
+    "featured": "מיוחדים"
+  },
+  "booking": {
+    "title": "הרשמה",
+    "noDate": "המועד הבא טרם נקבע.",
+    "noDateHelp": "רוצים לשמוע כשייקבע? כתבו לנו.",
+    "comingSoon": "ההרשמה תיפתח בקרוב.",
+    "comingSoonHelp": "יש שאלה בינתיים? כתבו לנו.",
+    "whatsapp": "שליחת הודעה בוואטסאפ",
+    "whatsappText": "היי מירון, אשמח לפרטים על",
+    "contactForm": "טופס יצירת קשר",
+    "jump": "להרשמה",
+    "jumpNoDate": "לפרטים על המועד הבא"
   }
 }

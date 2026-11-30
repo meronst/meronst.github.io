@@ -1,0 +1,18 @@
+{#
+  The booking box: where a visitor registers for the tour.
+  For now it has two messages: no date yet, or a date whose registration hasn't opened.
+  The other states (open, sold out, past) arrive with S7, and the Tickchak widget with S8.
+#}
+<section class="booking-box" id="booking" aria-labelledby="booking-title">
+  <h2 id="booking-title">{{ strings.booking.title }}</h2>
+  {%- if date %}
+  <p class="booking-status">{{ strings.booking.comingSoon }}</p>
+  <p>{{ strings.booking.comingSoonHelp }}</p>
+  {%- else %}
+  <p class="booking-status">{{ strings.booking.noDate }}</p>
+  <p>{{ strings.booking.noDateHelp }}</p>
+  {%- endif %}
+  {#- urlencode makes the Hebrew text safe to put inside a web address. #}
+  <a class="btn btn-dark booking-whatsapp" href="{{ site.whatsappUrl }}?text={{ (strings.booking.whatsappText + ' ' + title) | urlencode }}" target="_blank" rel="noopener">{{ strings.booking.whatsapp }}</a>
+  <a class="booking-form-link" href="{{ site.contactUrl }}">{{ strings.booking.contactForm }}</a>
+</section>

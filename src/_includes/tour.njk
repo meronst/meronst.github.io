@@ -11,32 +11,83 @@ layout: base.njk
     <img src="{{ image.src }}" alt="{{ image.alt }}">
     <div class="tour-hero-text">
       <div class="container">
+        <nav class="breadcrumb" aria-label="{{ strings.breadcrumb.label }}">
+          <ol>
+            <li><a href="/tours.html">{{ strings.nav.tours }}</a></li>
+            <li><a href="/tours/featured.html">{{ strings.breadcrumb.featured }}</a></li>
+            <li aria-current="page">{{ title }}</li>
+          </ol>
+        </nav>
         <p class="tour-hero-location">{{ location }}</p>
         <h1>{{ title }}</h1>
+        {#- Shown on phones only: on a wide screen the booking box is already in view beside the text. #}
+        <a class="tour-jump btn btn-dark" href="#booking">{% if date %}{{ strings.booking.jump }}{% else %}{{ strings.booking.jumpNoDate }}{% endif %}</a>
       </div>
     </div>
   </div>
 
-  <div class="container tour-content">
-    <section aria-labelledby="details-title">
-      <h2 id="details-title" class="visually-hidden">{{ strings.tour.details }}</h2>
-      <dl class="tour-chips">
-        {%- for key, value in { meetingPoint: meetingPoint, difficulty: difficulty, distance: distance, ages: ages } %}
-        {%- if value %}
-        <div class="tour-chip">
-          <dt>{{ strings.tour[key] }}</dt>
-          <dd><bdi>{{ value }}</bdi></dd>
-        </div>
-        {%- endif %}
-        {%- endfor %}
-      </dl>
-    </section>
+  <div class="container tour-layout">
+    {#- First in the page, so on a phone it sits right under the title. On a wide screen CSS moves it to the side. #}
+    <div class="tour-side">
+      {% include "booking-box.njk" %}
+    </div>
 
-    <section class="tour-story" aria-labelledby="story-title">
-      <h2 id="story-title">{{ strings.tour.story }}</h2>
-      {{ content | safe }}
-    </section>
+    <div class="tour-main">
+      <section aria-labelledby="details-title">
+        <h2 id="details-title" class="visually-hidden">{{ strings.tour.details }}</h2>
+        {%- set shownDate = date | displayDate if date else "" %}
+        <dl class="tour-chips">
+          {%- for key, value in { date: shownDate, time: time, meetingPoint: meetingPoint, difficulty: difficulty, distance: distance, ages: ages } %}
+          {%- if value %}
+          <div class="tour-chip">
+            <dt>{{ strings.tour[key] }}</dt>
+            <dd><bdi>{{ value }}</bdi></dd>
+          </div>
+          {%- endif %}
+          {%- endfor %}
+        </dl>
+      </section>
 
-    <p class="tour-contact"><a class="btn btn-dark" href="{{ site.contactUrl }}">{{ strings.tour.contact }}</a></p>
+      <section class="tour-section" aria-labelledby="story-title">
+        <h2 id="story-title">{{ strings.tour.story }}</h2>
+        {{ content | safe }}
+      </section>
+
+      <section class="tour-section" aria-labelledby="route-title">
+        <h2 id="route-title">{{ strings.tour.route }}</h2>
+        <ol class="tour-route">
+          {%- for stop in route %}
+          <li>{{ stop }}</li>
+          {%- endfor %}
+        </ol>
+      </section>
+
+      {%- if gallery %}
+      <section class="tour-section" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">{{ strings.tour.gallery }}</h2>
+        <ul class="tour-gallery">
+          {%- for picture in gallery %}
+          <li><img src="{{ picture.src }}" alt="{{ picture.alt }}" loading="lazy"></li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      <section class="tour-section" aria-labelledby="know-title">
+        <h2 id="know-title">{{ strings.tour.know }}</h2>
+        <h3>{{ strings.tour.bring }}</h3>
+        <ul>
+          {%- for item in bring %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+        <h3>{{ strings.tour.suitability }}</h3>
+        <p>{{ suitability }}</p>
+        <h3>{{ strings.tour.cancellation }}</h3>
+        {% include "cancellation-policy.njk" %}
+      </section>
+
+      <p class="tour-private"><a href="{{ site.contactUrl }}">{{ strings.tour.privateGroup }}</a></p>
+    </div>
   </div>
 </main>
