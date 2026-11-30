@@ -98,5 +98,24 @@
 
 .tour-private { margin-block-start: 32px; text-align: center; }
 
+/* ---------- Featured tours page (src/featured.njk) ---------- */
+/* The top padding keeps the breadcrumb clear of the fixed header. */
+.section.featured-tours { padding-block-start: 120px; }
+.featured-head { margin-block-end: 48px; }
+.featured-head h1 { font-size: clamp(30px, 4.5vw, 46px); margin: 0; }
+/* The gold colors of site.css are too faint on a light background for WCAG AA (MT-26).
+   This darker gold has at least 4.5:1 on the white cards and on the cream background. */
+.featured-head h1 span, .featured-tours .tour-card .tour-location { color: #82641F; }
+/* Card titles are h2 here (right under the page's h1), and look like the cards' h3 on the other pages. */
+.tour-card h2 { font-size: 22px; color: var(--ink); margin-block-end: 12px; line-height: 1.35; }
+.testimonial-carousel { max-inline-size: 780px; margin-inline: auto; }
+.testimonial-slide, .testimonial-slide blockquote { margin: 0; }
+.testimonial-slide .testimonial { block-size: 100%; }
+.carousel-count { min-inline-size: 7em; text-align: center; font-weight: 700; }
+.carousel-pause {
+  background: none; border: 1px solid rgba(201,164,92,0.3); color: var(--gold);
+  border-radius: 999px; padding-block: 8px; padding-inline: 16px; cursor: pointer; font: inherit; font-size: 14px;
+}
+
 /* The copyright line in site.css is too faint on the dark footer for WCAG AA (4.5:1); brighter here. */
 .site-footer .footer-copy { color: rgba(250, 245, 236, 0.65); }

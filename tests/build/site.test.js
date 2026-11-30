@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { parseTourFile } from "../../lib/validate-tours.js";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 let outDir;
@@ -38,9 +39,15 @@ const requiredFiles = [
 ];
 
 // Pages that Eleventy generates: they have no source file with the same name.
-const generatedPages = readdirSync(join(root, "src", "tours"))
-  .filter((name) => name.endsWith(".md"))
-  .map((name) => `tours/${name.replace(/\.md$/, ".html")}`);
+const generatedPages = [
+  "tours/featured.html",
+  "sitemap.xml",
+  // A tour file makes a page only when it says hasPage; the others are cards on the featured page.
+  ...readdirSync(join(root, "src", "tours"))
+    .filter((name) => name.endsWith(".md"))
+    .filter((name) => parseTourFile(readFileSync(join(root, "src", "tours", name), "utf8")).hasPage)
+    .map((name) => `tours/${name.replace(/\.md$/, ".html")}`),
+];
 
 // Files that are in Git, as "folder/name" paths. Optional arguments limit the search to some paths.
 function trackedFiles(...paths) {

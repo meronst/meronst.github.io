@@ -8,6 +8,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { copyList } from "./lib/copy-list.js";
 import { displayDate } from "./lib/format-date.js";
+import { boldText } from "./lib/rich-text.js";
 import { checkTourFiles, parseYaml } from "./lib/validate-tours.js";
 
 // Eleventy calls this function once at startup and passes in its settings object.
@@ -28,6 +29,10 @@ export default function (eleventyConfig) {
 
   // In a template, {{ date | displayDate }} shows a tour date as dd/MM/yyyy.
   eleventyConfig.addFilter("displayDate", displayDate);
+  // {{ hook | boldText | safe }}: a card's text, with **bold** and everything else escaped.
+  eleventyConfig.addFilter("boldText", boldText);
+  // The tours in the order of their "order" field. toSorted returns a new list, so the collection isn't changed.
+  eleventyConfig.addFilter("byOrder", (tours) => tours.toSorted((a, b) => a.data.order - b.data.order));
 
   // In a tour's story, raw HTML is shown as text instead of being run: Markdown is all a story needs.
   eleventyConfig.amendLibrary("md", (markdown) => markdown.set({ html: false }));

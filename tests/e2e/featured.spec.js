@@ -1,0 +1,65 @@
+// E2E tests for the generated featured tours page. The breadcrumb and the quote slider have their own files.
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const PATH = "/tours/featured.html";
+
+test.beforeEach(async ({ page, baseURL }) => {
+  await page.route(
+    (url) => url.origin !== new URL(baseURL).origin,
+    (route) => route.abort(),
+  );
+});
+
+test("the Mar Saba card leads to its tour page", { tag: "@smoke" }, async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.locator(".tour-card")).toHaveCount(8);
+  await page.locator(".tour-card", { hasText: "טרק האורות" }).getByRole("link").click();
+  await expect(page).toHaveURL(/\/tours\/mar-saba\.html$/);
+});
+
+test("the featured page has no automatically detectable accessibility problems", { tag: "@smoke" }, async ({ page }) => {
+  // With reduced motion nothing slides or fades, so every check sees the finished page.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(PATH);
+  // Cards appear as they are scrolled into view; show them all, so their colors are checked too.
+  await page.addStyleTag({ content: ".reveal { opacity: 1 !important; transform: none !important; transition: none !important; }" });
+
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    // The site name in the header is the logo, and WCAG sets no contrast minimum for logo text.
+    .exclude(".brand")
+    .analyze();
+
+  const problems = results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+  expect(problems).toEqual([]);
+});
+
+test("copying, right-clicking and selecting text work", async ({ page }) => {
+  await page.goto(PATH);
+  const result = await page.evaluate(() => {
+    const target = document.querySelector(".tour-card h2");
+    // dispatchEvent returns false if a script cancelled the event.
+    const allowed = ["copy", "cut", "contextmenu", "selectstart", "keydown"].map((type) =>
+      target.dispatchEvent(new Event(type, { bubbles: true, cancelable: true })),
+    );
+    return { allowed, userSelect: getComputedStyle(target).userSelect };
+  });
+  expect(result.allowed).toEqual([true, true, true, true, true]);
+  expect(result.userSelect).not.toBe("none");
+});
+
+test("the quotes move on request, and can be paused and played", async ({ page }) => {
+  await page.goto(PATH);
+  const count = page.locator(".carousel-count");
+  await page.locator(".carousel-next").click();
+  await expect(count).toHaveText("2 מתוך 16");
+  await page.getByRole("button", { name: "עצירה" }).click();
+  await expect(page.getByRole("button", { name: "ניגון" })).toBeVisible();
+});
+
+test("with reduced motion, the quotes don't move by themselves", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(PATH);
+  await expect(page.getByRole("button", { name: "ניגון" })).toBeVisible();
+});

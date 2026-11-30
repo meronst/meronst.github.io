@@ -1,0 +1,39 @@
+---
+layout: base.njk
+permalink: /tours/featured.html
+ogImage: /images/hero-stage.jpg
+scripts:
+  - /assets/carousel.js
+---
+{#- The featured tours page. The cards come from the data files in src/tours/, the quotes from _data/testimonials.json. #}
+<main id="content">
+  <section class="section featured-tours">
+    <div class="container">
+      <nav class="breadcrumb breadcrumb-light" aria-label="{{ strings.breadcrumb.label }}">
+        <ol>
+          <li><a href="/tours.html">{{ strings.nav.tours }}</a></li>
+          <li aria-current="page">{{ strings.breadcrumb.featured }}</li>
+        </ol>
+      </nav>
+      <div class="section-head featured-head reveal">
+        <span class="label">{{ strings.featured.label }}</span>
+        <h1>{{ strings.featured.heading }} <span>{{ strings.featured.headingAccent }}</span></h1>
+      </div>
+      <div class="featured-grid">
+        {%- for tour in collections.tour | byOrder %}
+        {% include "tour-card.njk" %}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% include "testimonials.njk" %}
+
+  <section class="cat-cta-band">
+    <div class="container">
+      <h2>{{ strings.featured.ctaTitle }}</h2>
+      <p>{{ strings.featured.ctaText }}</p>
+      <a href="{{ site.contactUrl }}" class="btn btn-primary">{{ strings.featured.ctaButton }}</a>
+    </div>
+  </section>
+</main>

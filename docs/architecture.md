@@ -19,21 +19,24 @@ Visitor's browser ─► tour page ─► Tickchak widget (registration + paymen
 ```
 src/
   tours/<slug>.md            one data file per tour
-  tours/tours.11tydata.js    shared settings for tour files (layout, address)
+  tours/tours.11tydata.js    shared settings for tour files (layout, address; no page without hasPage)
   _data/site.json            site-wide settings (§4)
   _data/strings.json         Hebrew UI text used by the templates
+  _data/testimonials.json    customer quotes on the featured page
+  _data/sitemapPages.json    the hand-written pages listed in the sitemap (tour pages are added by themselves)
   _includes/                 base layout, tour page template (tour.njk), header, footer, booking box,
-                             cancellation policy; later: tour card
-  featured.njk               featured page        -> /tours/featured.html
+                             cancellation policy, tour card, testimonials
+  featured.njk               featured page        -> /tours/featured.html (+ featured.11tydata.js: the tour count)
   sitemap.njk                                     -> /sitemap.xml
-lib/                         copy list; tour validation, date display and booking-state logic (unit-tested)
+lib/                         copy list; tour validation, date display, card bold text and booking-state logic (unit-tested)
 tests/                       unit and E2E tests
 eleventy.config.js           copy list, collections, validation hook
 index.html, about.html, lectures.html, tours.html, tours/{companies,events,seniors,youth}.html
 assets/, images/, fonts/, robots.txt           copied unchanged
 _site/                       build output, not committed
 ```
-- The root `tours/featured.html` and `sitemap.xml` are removed once their templates produce them.
+- The hand-written `tours/featured.html` and `sitemap.xml` were removed in S6: the templates produce both. The quote
+  slider's script is `assets/carousel.js`.
 - The existing pages keep their own header and footer. Generated pages share one include, so a menu or footer change
   must be made in both until the old pages are converted (not part of v3.0).
 
@@ -74,9 +77,9 @@ The check (`lib/validate-tours.js`) runs before every build, including each rebu
 all problems at once. It and Eleventy read YAML without a date type: the default reader would silently turn
 `2026-02-30` into 2 March, so dates stay text.
 
-All eight current cards become data files. Seven stay `hasPage: false`. The pilot, Mar Saba, gets `hasPage: true`.
-This keeps one source for the featured page. The card count in its description is then calculated; today it still
-says 7 although there are 8 cards.
+All eight cards are data files. Seven are `hasPage: false`; the pilot, Mar Saba, has `hasPage: true`. This keeps
+one source for the featured page, and the card count in both its descriptions is calculated. In `hook`, `**words**`
+become bold; any HTML is shown as text.
 
 ## 4. Site settings (`site.json`)
 | Setting | Purpose |
