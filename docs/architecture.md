@@ -22,11 +22,11 @@ src/
   tours/tours.11tydata.js    shared settings for tour files (layout, address)
   _data/site.json            site-wide settings (§4)
   _data/strings.json         Hebrew UI text used by the templates
-  _includes/                 base layout, tour page template (tour.njk), header, footer;
-                             later: booking box, tour card, cancellation policy
+  _includes/                 base layout, tour page template (tour.njk), header, footer, booking box,
+                             cancellation policy; later: tour card
   featured.njk               featured page        -> /tours/featured.html
   sitemap.njk                                     -> /sitemap.xml
-lib/                         copy list; tour validation and booking-state logic (pure functions, unit-tested)
+lib/                         copy list; tour validation, date display and booking-state logic (unit-tested)
 tests/                       unit and E2E tests
 eleventy.config.js           copy list, collections, validation hook
 index.html, about.html, lectures.html, tours.html, tours/{companies,events,seniors,youth}.html
@@ -100,6 +100,8 @@ sales through a direct Tickchak link, so don't publish or share the event link b
 | Past | today is after `date` | "הסיור התקיים…" + contact link | no date, no badge |
 
 Order of precedence: past, then sold out, then coming soon, then open. A tour with `hasPage: false` is outside this table.
+
+Until S7, the booking box knows only two messages: "No date", and "Coming soon" for any tour with a date.
 
 - **Past without a daily rebuild:** the build sets the state using the `Asia/Jerusalem` date. A small script on the
   tour and featured pages checks the date again in the browser, so the page changes on time even if nothing is
@@ -177,8 +179,10 @@ instant: it waits for the checks and the deploy.
 ## 9. Non-functional
 - **RTL and mobile:** `lang="he" dir="rtl"`, logical CSS properties, `<bdi>` around dates and times, dates shown as
   dd/MM/yyyy.
-- **Booking on phones:** the box sits directly under the title. The hero is kept short, with a "להרשמה" button in it
-  that jumps to the box, to meet "reachable without scrolling past the hero".
+- **Booking on phones:** the box sits directly under the title. The hero is kept short, with a button in it that
+  jumps to the box ("להרשמה", or "לפרטים על המועד הבא" without a date), to meet "reachable without scrolling past
+  the hero". From 900px wide, the box moves to a side column that stays in view, and the button is hidden.
+- **Way back:** each tour page has the same breadcrumb as the category pages: טיולים › מיוחדים › the tour.
 - **SEO:** unique title, description, canonical URL and Open Graph image per tour page; sitemap generated.
 - **Performance:** sized, compressed images; lazy gallery; delayed Tickchak script.
 - **Privacy:** meron.tours stores no booking data. No secrets are needed to build; the deploy uses GitHub's built-in

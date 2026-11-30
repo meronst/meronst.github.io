@@ -17,22 +17,56 @@
 }
 .skip-link:focus { inset-block-start: 12px; }
 
-/* Short on purpose: later the booking box sits right under it on a phone. */
+/* Short on purpose: the booking box sits right under it on a phone.
+   min-block-size, so that a long title makes the hero taller instead of being cut off. */
 .tour-hero {
   position: relative;
-  block-size: clamp(300px, 52vh, 480px);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-block-size: clamp(360px, 56vh, 500px);
   background: var(--ink);
 }
-.tour-hero img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.tour-hero > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .tour-hero-text {
-  position: absolute; inset-inline: 0; inset-block-end: 0;
-  padding-block: 70px 24px;
-  background: linear-gradient(to top, rgba(44, 24, 16, 0.92), rgba(44, 24, 16, 0.65) 60%, transparent);
+  position: relative;
+  /* The top padding keeps the text clear of the fixed header. */
+  padding-block: 110px 24px;
+  background: linear-gradient(to top, rgba(44, 24, 16, 0.92), rgba(44, 24, 16, 0.65) 70%, transparent);
 }
+.tour-hero .breadcrumb ol { justify-content: flex-start; }
+.tour-hero .breadcrumb li:first-child a { padding-inline-start: 0; }
 .tour-hero-location { color: #fff; font-weight: 700; margin-block-end: 6px; }
 .tour-hero h1 { color: #fff; font-size: clamp(30px, 5vw, 52px); }
+.tour-jump { margin-block-start: 14px; }
 
-.tour-content { max-inline-size: 860px; padding-block: 32px 64px; }
+/* One column on a phone: booking box, then the text. */
+.tour-layout {
+  display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr);
+  padding-block: 24px 64px;
+}
+/* Two columns from 900px. Column 1 starts on the right in right-to-left text, so the box is on the left. */
+@media (min-width: 900px) {
+  .tour-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; padding-block-start: 32px; }
+  .tour-main { grid-column: 1; grid-row: 1; }
+  .tour-side { grid-column: 2; grid-row: 1; }
+  /* Sticky: the box stays in view, below the header, while the text scrolls. */
+  .booking-box { position: sticky; inset-block-start: 110px; }
+  .tour-jump { display: none; }
+}
+
+.booking-box {
+  display: flex; flex-direction: column; gap: 10px; text-align: center;
+  background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-md);
+  padding: 22px 20px;
+  /* When the page jumps here, leave room for the fixed header. */
+  scroll-margin-block-start: 110px;
+}
+.booking-box h2 { color: var(--wine); }
+.booking-status { font-weight: 700; }
+.booking-box .btn { justify-content: center; }
+.booking-form-link, .tour-private a {
+  display: inline-block; padding-block: 8px;
+  color: var(--wine); font-weight: 700; text-decoration: underline; text-underline-offset: 4px;
+}
 
 .tour-chips {
   display: grid; gap: 12px;
@@ -45,12 +79,24 @@
 .tour-chip dt { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
 .tour-chip dd { font-weight: 700; }
 
-.tour-story { margin-block-start: 40px; }
-.tour-story h2 { color: var(--wine); margin-block-end: 14px; }
-.tour-story p { margin-block-end: 16px; }
-.tour-story ul, .tour-story ol { padding-inline-start: 24px; margin-block-end: 16px; }
+.tour-section { margin-block-start: 40px; }
+.tour-section h2 { color: var(--wine); margin-block-end: 14px; }
+.tour-section h3 { margin-block: 20px 8px; }
+.tour-section p { margin-block-end: 16px; }
+.tour-section ul, .tour-section ol { padding-inline-start: 24px; margin-block-end: 16px; }
+.tour-route li { margin-block-end: 6px; }
 
-.tour-contact { margin-block-start: 32px; text-align: center; }
+.tour-section ul.tour-gallery {
+  display: grid; gap: 12px; list-style: none; padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+/* A fixed shape reserves each picture's space before it loads, so the page doesn't jump. */
+.tour-gallery img {
+  inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.tour-private { margin-block-start: 32px; text-align: center; }
 
 /* The copyright line in site.css is too faint on the dark footer for WCAG AA (4.5:1); brighter here. */
 .site-footer .footer-copy { color: rgba(250, 245, 236, 0.65); }

@@ -7,6 +7,7 @@
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { copyList } from "./lib/copy-list.js";
+import { displayDate } from "./lib/format-date.js";
 import { checkTourFiles, parseYaml } from "./lib/validate-tours.js";
 
 // Eleventy calls this function once at startup and passes in its settings object.
@@ -24,6 +25,9 @@ export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", ({ directories }) => {
     checkTourFiles({ toursDir: join(resolve(rootDir, directories.input), "tours"), rootDir });
   });
+
+  // In a template, {{ date | displayDate }} shows a tour date as dd/MM/yyyy.
+  eleventyConfig.addFilter("displayDate", displayDate);
 
   // In a tour's story, raw HTML is shown as text instead of being run: Markdown is all a story needs.
   eleventyConfig.amendLibrary("md", (markdown) => markdown.set({ html: false }));
