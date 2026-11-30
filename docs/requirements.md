@@ -30,7 +30,7 @@ without Meron reconciling payments by hand (today: Google Form + Paybox link, ma
 
 ### F2 — Tickchak booking box
 - A "להרשמה" button that opens the tour's registration page on Tickchak. Each tour has its own address (`tickchakUrl`).
-- The box says that registration and payment happen on Tickchak's page. No Tickchak script or frame is loaded on meron.tours.
+- Under the button, the box says "לחצו לתשלום והרשמה" (Meron's wording, 30/11/2026; it doesn't name Tickchak). No Tickchak script or frame is loaded on meron.tours.
 - Ticket types and prices are defined **only in Tickchak** (single source of truth); the page does not duplicate them.
 - Payment methods as offered by Tickchak (credit card, Bit, Apple/Google Pay — to be confirmed in setup).
 - Buyer receives Tickchak's SMS + digital ticket + pre-tour reminder.

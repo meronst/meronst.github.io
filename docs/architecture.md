@@ -122,7 +122,7 @@ No API or database of our own.
 **Tickchak registration page**
 - A plain link in the booking box (one include, `booking-box`), built from `tickchakUrl`. It opens in the same tab, so
   the back button returns to the tour.
-- The box says that registration and payment happen on Tickchak's page.
+- Under the button, the box says "לחצו לתשלום והרשמה" (Meron's wording, 30/11/2026; it doesn't name Tickchak).
 - No Tickchak script or frame on any page.
 - The page's address works for anyone who has it, whatever our sales guard says (§4).
 

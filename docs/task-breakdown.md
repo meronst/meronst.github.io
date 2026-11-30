@@ -63,7 +63,7 @@ data file to a checked, built tour page. The slice stops at the build because th
 
 **S8. Tickchak registration link** (`booking`, `slice-3`) — needs M2
 - An address in `tickchakUrl` that isn't on Tickchak's domain stops the build, with unit tests. (S7 added the field and its `https://` check.)
-- With the real address, the Open state's "להרשמה" button (built in S7) leads to the event, and the text about payment on Tickchak's page is right.
+- With the real address, the Open state's "להרשמה" button (built in S7) leads to the event.
 - No page loads a Tickchak script or frame. A build test proves it.
 - A manual check on a phone with the real page: the way there and back, Hebrew, payment methods offered.
 
