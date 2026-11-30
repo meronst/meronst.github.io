@@ -1,0 +1,27 @@
+{#- Customer quotes, shown one at a time. assets/carousel.js moves between them. #}
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label">{{ strings.testimonials.label }}</span>
+      <h2>{{ strings.testimonials.title }}</h2>
+    </div>
+    <div class="testimonial-carousel" id="featuredCarousel" data-count="{{ strings.testimonials.count }}" data-pause="{{ strings.testimonials.pause }}" data-play="{{ strings.testimonials.play }}">
+      <div class="carousel-track">
+        {%- for item in testimonials %}
+        <figure class="testimonial-slide{% if loop.first %} active{% endif %}">
+          <blockquote class="testimonial">
+            <p>"{{ item.quote }}"</p>
+            <div class="author">{{ item.author }}</div>
+          </blockquote>
+        </figure>
+        {%- endfor %}
+      </div>
+      <div class="carousel-footer">
+        <button type="button" class="carousel-btn carousel-prev" aria-label="{{ strings.testimonials.previous }}">&#8249;</button>
+        <span class="carousel-count">{{ strings.testimonials.count | replace("{current}", 1) | replace("{total}", testimonials.length) }}</span>
+        <button type="button" class="carousel-btn carousel-next" aria-label="{{ strings.testimonials.next }}">&#8250;</button>
+        <button type="button" class="carousel-pause">{{ strings.testimonials.pause }}</button>
+      </div>
+    </div>
+  </div>
+</section>

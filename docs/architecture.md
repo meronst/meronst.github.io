@@ -19,21 +19,24 @@ Visitor's browser ─► tour page ─► link to the Tickchak page (registratio
 ```
 src/
   tours/<slug>.md            one data file per tour
-  tours/tours.11tydata.js    shared settings for tour files (layout, address)
+  tours/tours.11tydata.js    shared settings for tour files (layout, address; no page without hasPage)
   _data/site.json            site-wide settings (§4)
   _data/strings.json         Hebrew UI text used by the templates
+  _data/testimonials.json    customer quotes on the featured page
+  _data/sitemapPages.json    the hand-written pages listed in the sitemap (tour pages are added by themselves)
   _includes/                 base layout, tour page template (tour.njk), header, footer, booking box,
-                             cancellation policy; later: tour card
-  featured.njk               featured page        -> /tours/featured.html
+                             cancellation policy, tour card, testimonials
+  featured.njk               featured page        -> /tours/featured.html (+ featured.11tydata.js: the tour count)
   sitemap.njk                                     -> /sitemap.xml
-lib/                         copy list; tour validation, date display and booking-state logic (unit-tested)
+lib/                         copy list; tour validation, date display, card bold text and booking-state logic (unit-tested)
 tests/                       unit and E2E tests
 eleventy.config.js           copy list, collections, validation hook
 index.html, about.html, lectures.html, tours.html, tours/{companies,events,seniors,youth}.html
 assets/, images/, fonts/, robots.txt           copied unchanged
 _site/                       build output, not committed
 ```
-- The root `tours/featured.html` and `sitemap.xml` are removed once their templates produce them.
+- The hand-written `tours/featured.html` and `sitemap.xml` were removed in S6: the templates produce both. The quote
+  slider's script is `assets/carousel.js`.
 - The existing pages keep their own header and footer. Generated pages share one include, so a menu or footer change
   must be made in both until the old pages are converted (not part of v3.0).
 
@@ -75,9 +78,9 @@ The check (`lib/validate-tours.js`) runs before every build, including each rebu
 all problems at once. It and Eleventy read YAML without a date type: the default reader would silently turn
 `2026-02-30` into 2 March, so dates stay text.
 
-All eight current cards become data files. Seven stay `hasPage: false`. The pilot, Mar Saba, gets `hasPage: true`.
-This keeps one source for the featured page. The card count in its description is then calculated; today it still
-says 7 although there are 8 cards.
+All eight cards are data files. Seven are `hasPage: false`; the pilot, Mar Saba, has `hasPage: true`. This keeps
+one source for the featured page, and the card count in both its descriptions is calculated. In `hook`, `**words**`
+become bold; any HTML is shown as text.
 
 ## 4. Site settings (`site.json`)
 | Setting | Purpose |
@@ -199,5 +202,5 @@ instant: it waits for the checks and the deploy.
 ## 11. Decisions made at approval (27/11/2026)
 | # | Question | Decision |
 |---|---|---|
-| 1 | `tours/featured.html` blocks copy, right-click and some keys, including print. Do generated pages do the same? | **No.** Tour pages don't block them, and the generated featured page drops the blocking: buyers need to copy the meeting point and print, and blocking keys can hurt accessibility. |
+| 1 | `tours/featured.html` blocks copy, right-click and some keys, including print. Do generated pages do the same? | **Only the featured page** (changed 30/11/2026; before that, neither). Tour pages don't block them: buyers need to copy the meeting point and print. The featured page keeps the blocking of the page it replaces (`assets/featured-copy-block.js`). Keys used to move around the page keep working. |
 | 2 | How are tour data changes published after v3.0? | Short `content/<slug>` branch with a PR straight into `main`, without a version branch, then sync into any open release branch. |
