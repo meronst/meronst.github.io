@@ -23,8 +23,8 @@ without Meron reconciling payments by hand (today: Google Form + Paybox link, ma
 ## 4. Features
 ### F1 — Dedicated tour page (template)
 - URL per tour: `/tours/<slug>.html` (e.g. `/tours/emek-haela.html`).
-- Sections: hero image + title, detail chips (date, time, meeting point, difficulty/distance, age), the story, route of the day,
-  gallery, "what to know" (what to bring, suitability, cancellation policy — see §8), booking box, "private group? request a quote" link.
+- Sections: hero image + title, detail chips (date, time, meeting point, difficulty/distance, age), the story, route of the day
+  (optional: left out when the story already describes the day), gallery, "what to know" (what to bring, suitability, cancellation policy — see §8), booking box, "private group? request a quote" link.
 - Desktop: booking box in the side column. Phone: booking box directly under the title.
 - SEO: unique `<title>`, description, Open Graph image per tour; tour added to `sitemap.xml`.
 
@@ -50,7 +50,7 @@ without Meron reconciling payments by hand (today: Google Form + Paybox link, ma
 
 ### F6 — Publishing a tour (owner flow)
 1. Create the event in Tickchak (date, ticket types, prices, max tickets).
-2. Add one data entry (slug, title, date, time, meeting point, difficulty, story, route, images, Tickchak event code, optional `soldOut`).
+2. Add one data entry (slug, title, date, time, meeting point, difficulty, story, optional route, images, optional `soldOut`; the Tickchak event code once the event exists).
 3. Build/publish → page live, listed on the featured page and in the sitemap.
 
 ## 5. Non-functional

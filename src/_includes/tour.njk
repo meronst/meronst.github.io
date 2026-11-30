@@ -53,6 +53,7 @@ layout: base.njk
         {{ content | safe }}
       </section>
 
+      {%- if route %}
       <section class="tour-section" aria-labelledby="route-title">
         <h2 id="route-title">{{ strings.tour.route }}</h2>
         <ol class="tour-route">
@@ -61,6 +62,7 @@ layout: base.njk
           {%- endfor %}
         </ol>
       </section>
+      {%- endif %}
 
       {%- if gallery %}
       <section class="tour-section" aria-labelledby="gallery-title">

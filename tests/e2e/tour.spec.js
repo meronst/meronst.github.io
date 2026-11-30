@@ -23,8 +23,8 @@ test("the Mar Saba page shows its title, hero, details and story", { tag: "@smok
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("טרק האורות של מר-סבא");
   // The hero image really loaded (a broken image has no natural size).
   await expect.poll(() => page.locator(".tour-hero img").evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-  await expect(page.locator(".tour-chip dt")).toHaveText(["נקודת מפגש", "דרגת קושי", "אורך המסלול", "גילאים"]);
-  for (const name of ["הרשמה", "הסיפור", "מסלול היום", "כדאי לדעת", "מה להביא", "למי הסיור מתאים", "מדיניות ביטולים"]) {
+  await expect(page.locator(".tour-chip dt")).toHaveText(["תאריך", "שעה", "נקודת מפגש", "דרגת קושי", "אורך המסלול", "גילאים"]);
+  for (const name of ["הרשמה", "הסיפור", "כדאי לדעת", "מה להביא", "למי הסיור מתאים", "מדיניות ביטולים"]) {
     await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   }
   // Nothing sticks out sideways.
