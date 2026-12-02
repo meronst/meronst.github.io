@@ -27,6 +27,7 @@ gallery:
   - src: /images/tours/mar-saba/donkeys.jpg
 date: 2026-12-18
 time: "09:15"
+registrationUrl: https://forms.gle/bEAuAnJim9mpfuYU7
 ---
 
 כ-70 מנזרים נבנו ברחבי המדבר אך אין ספק שהמרהיב מכולם הוא מנזר מר-סבא. פעם בשנה מציינים הנזירים את חגו של סבאס הקדוש. עם חשיכה הם מדליקים במצוק נחל קדרון מאות נרות, שיוצרים מראה מהפנט.
