@@ -20,8 +20,6 @@ layout: base.njk
         </nav>
         <p class="tour-hero-location">{{ location }}</p>
         <h1>{{ title }}</h1>
-        {#- Shown on phones only: on a wide screen the booking box is already in view beside the text. #}
-        <a class="tour-jump btn btn-dark" href="#booking" data-past-text="{{ strings.booking.jumpNoDate }}">{% if booking == "open" or booking == "coming-soon" %}{{ strings.booking.jump }}{% else %}{{ strings.booking.jumpNoDate }}{% endif %}</a>
       </div>
     </div>
   </div>

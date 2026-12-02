@@ -125,11 +125,11 @@ describe("the five states, with sales open", () => {
   });
 
   const expected = {
-    "no-date": { state: "no-date", message: /המועד הבא טרם נקבע/, jump: "לפרטים על המועד הבא", cardDate: null },
-    future: { state: "open", message: /booking-register[^>]*>להרשמה ותשלום</, jump: "להרשמה", cardDate: "01/04/2027", badge: "להרשמה" },
-    today: { state: "open", message: /booking-register[^>]*>להרשמה ותשלום</, jump: "להרשמה", cardDate: "10/03/2027", badge: "להרשמה" },
-    "sold-out": { state: "sold-out", message: /אזלו המקומות\.[\s\S]*לרשימת המתנה - מלאו את הטופס\./, jump: "לפרטים על המועד הבא", cardDate: "02/04/2027", badge: "אזלו המקומות" },
-    past: { state: "past", message: /הסיור התקיים — רוצים לשמוע על המועד הבא\?/, jump: "לפרטים על המועד הבא", cardDate: null },
+    "no-date": { state: "no-date", message: /המועד הבא טרם נקבע/, cardDate: null },
+    future: { state: "open", message: /booking-register[^>]*>להרשמה ותשלום</, cardDate: "01/04/2027", badge: "להרשמה" },
+    today: { state: "open", message: /booking-register[^>]*>להרשמה ותשלום</, cardDate: "10/03/2027", badge: "להרשמה" },
+    "sold-out": { state: "sold-out", message: /אזלו המקומות\.[\s\S]*לרשימת המתנה - מלאו את הטופס\./, cardDate: "02/04/2027", badge: "אזלו המקומות" },
+    past: { state: "past", message: /הסיור התקיים — רוצים לשמוע על המועד הבא\?/, cardDate: null },
   };
 
   for (const [name, want] of Object.entries(expected)) {
@@ -137,7 +137,7 @@ describe("the five states, with sales open", () => {
       const html = page(site, name);
       assert.match(box(html), new RegExp(`data-state="${want.state}"`));
       assert.match(shown(html), want.message);
-      assert.match(html, new RegExp(`<a class="tour-jump[^>]*>${want.jump}</a>`));
+      assert.doesNotMatch(html, /tour-jump/);
       // Only the open state links to the registration form, and only the sold-out state to the waiting list.
       assert.equal(shown(html).includes(`href="${LINK}"`), want.state === "open");
       assert.equal(shown(html).includes(`href="${waitlistUrl}"`), want.state === "sold-out");

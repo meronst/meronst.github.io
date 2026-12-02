@@ -112,24 +112,10 @@ test("on a desktop the booking box stays in view while reading", async ({ page }
   await expect(page.locator("#booking")).toBeInViewport();
 });
 
-test("on a phone, a button in the hero jumps to the booking box", async ({ page }) => {
+test("there is no jump button in the hero: the booking box is already on the first screen of a phone", async ({ page }) => {
   await page.goto(PATH);
-  const jump = page.locator(".tour-jump");
-  if (page.viewportSize().width >= 900) {
-    await expect(jump).toBeHidden();
-    return;
-  }
-  // Reachable without scrolling.
-  await expect(jump).toBeInViewport({ ratio: 1 });
-  await jump.click();
-  // Not just on screen: the top of the box must not be hidden behind the fixed header.
-  await expect
-    .poll(async () => {
-      const header = await page.locator(".site-header").boundingBox();
-      const box = await page.locator("#booking").boundingBox();
-      return box.y - (header.y + header.height);
-    })
-    .toBeGreaterThanOrEqual(0);
+  await expect(page.locator(".tour-jump")).toHaveCount(0);
+  // MT-35: without the button, the box must still start on the first screen, so that a visitor sees where to register.
   await expect(page.locator("#booking")).toBeInViewport();
 });
 

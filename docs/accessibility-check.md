@@ -10,7 +10,7 @@ Target: IS 5568 / WCAG 2.1 AA. Automated checks do not prove compliance: the man
 | axe on **every booking state** with sales open: no date, coming soon, open (registration button), sold out (waiting-list button), past. The registration button is reachable with the Tab key and has a visible focus ring | `tests/e2e/booking-states.spec.js` (new) |
 | No sideways scrolling at 320 px wide (WCAG reflow), tour page and featured page | `tests/e2e/tour.spec.js` (new) |
 | Skip link, headings order, one `h1`, landmarks, `lang="he" dir="rtl"` | `tests/e2e/tour.spec.js`, `tests/build/tour-page.test.js` |
-| On a phone the hero has a button that jumps to the booking box | `tests/e2e/tour.spec.js` |
+| On a phone the booking box is on the first screen (no jump button, MT-35) | `tests/e2e/tour.spec.js` |
 | Gallery pictures load lazily; the hero never does and loads first (`fetchpriority="high"`) | `tests/build/tour-page.test.js` (new) |
 | The registration and waiting-list links are checked, not followed | `tests/e2e/booking.spec.js` |
 
