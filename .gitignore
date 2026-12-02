@@ -1,0 +1,5 @@
+# Installed packages and build output are recreated by npm, so they are not committed.
+node_modules/
+_site/
+test-results/
+playwright-report/

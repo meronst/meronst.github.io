@@ -1,0 +1,11 @@
+{#
+  The refund and cancellation policy, the same on every tour page. The text is Meron's (02/12/2026), in strings.json.
+  "cancellationPolicyFinal" in site.json is true: Meron accepted this text on 02/12/2026 ("OK for now"), without a
+  separate legal check (Jira MT-17). If the text changes, review that decision. Sales still stay closed until "salesOpen" is true.
+  The same text must be on each registration form, which can be reached without our site.
+#}
+<ul>
+  {%- for rule in strings.tour.cancellationPolicy %}
+  <li>{{ rule }}</li>
+  {%- endfor %}
+</ul>

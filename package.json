@@ -1,0 +1,30 @@
+{
+  "name": "meron-tours",
+  "private": true,
+  "type": "module",
+  "description": "meron.tours static site",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "lint": "eslint . && node scripts/lint-html.mjs",
+    "rtl-check": "node scripts/rtl-check.mjs",
+    "test": "node --test \"tests/{unit,build}/**/*.test.js\"",
+    "test:unit": "node --test \"tests/unit/**/*.test.js\"",
+    "test:build": "node --test \"tests/build/**/*.test.js\"",
+    "test:e2e": "playwright test",
+    "compare-live": "node scripts/compare-live.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "html-validate": "11.23.0",
+    "js-yaml": "4.3.2"
+  }
+}

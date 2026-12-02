@@ -1,0 +1,13 @@
+# Shared setup for the workflow jobs: install Node and the locked npm packages.
+# A "composite action" is a reusable group of steps, like a helper function for workflows.
+name: Set up the project
+description: Install Node 24 and the locked npm packages
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: npm
+    - run: npm ci
+      shell: bash

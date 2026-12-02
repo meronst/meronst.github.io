@@ -1,0 +1,46 @@
+{#
+  The shared page frame for generated pages: <head>, header, the page's own content, footer.
+  A page chooses it with "layout: base.njk", and its content appears where {{ content }} is.
+#}
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{#- A page may set headTitle or ogDescription when the usual ones don't suit it. #}
+<title>{{ headTitle or (title + " | " + strings.titleSuffix) }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta name="theme-color" content="#8B2D1F">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
+<link rel="shortcut icon" href="/images/favicon.ico">
+
+<meta property="og:title" content="{{ title }} | {{ strings.titleSuffix }}">
+<meta property="og:description" content="{{ ogDescription or description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}{{ ogImage or image.src }}">
+<meta property="og:locale" content="he_IL">
+
+{#- Fonts are served from our own server (MT-29): no request to Google. The Hebrew body font is loaded early, since the first text needs it. #}
+<link rel="preload" href="/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tour.css">
+</head>
+<body>
+<a class="skip-link" href="#content">{{ strings.skipToContent }}</a>
+
+{% include "header.njk" %}
+
+{{ content | safe }}
+
+{% include "footer.njk" %}
+
+<script src="/assets/site.js"></script>
+{%- for script in scripts %}
+<script src="{{ script }}"></script>
+{%- endfor %}
+</body>
+</html>

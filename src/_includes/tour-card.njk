@@ -1,0 +1,25 @@
+{#- One card on the featured page. "tour" is an item of collections.tour. A tour with a page links to it. #}
+<article class="tour-card reveal">
+  <div class="tour-image">
+    <img src="{{ tour.data.image.src }}" alt="{{ tour.data.image.alt }}" loading="lazy">
+  </div>
+  <div class="tour-body">
+    <span class="tour-location">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      {{ tour.data.location }}
+    </span>
+    <h2>{{ tour.data.title }}</h2>
+    {#- A date only while it is still ahead; assets/booking-date.js removes it once the day has passed. #}
+    {%- set state = tour.data.booking %}
+    {%- if state != "no-date" and state != "past" %}
+    <p class="tour-date" data-tour-date="{{ tour.data.date }}">
+      <bdi>{{ tour.data.date | displayDate }}</bdi>
+      {%- if strings.featured.badge[state] %}
+      <span class="tour-badge">{{ strings.featured.badge[state] }}</span>
+      {%- endif %}
+    </p>
+    {%- endif %}
+    <p class="tour-hook">{{ tour.data.hook | boldText | safe }}</p>
+    <a href="{% if tour.data.hasPage %}{{ tour.url }}{% else %}{{ site.contactUrl }}{% endif %}" class="tour-cta">{{ strings.featured.cardLink }}</a>
+  </div>
+</article>
