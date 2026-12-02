@@ -24,8 +24,14 @@ test("the Mar Saba page shows its title, hero, details and story", { tag: "@smok
   // The hero image really loaded (a broken image has no natural size).
   await expect.poll(() => page.locator(".tour-hero img").evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator(".tour-chip dt")).toHaveText(["תאריך", "שעה", "נקודת מפגש", "דרגת קושי", "אורך המסלול", "גילאים"]);
-  for (const name of ["הרשמה", "הסיפור", "כדאי לדעת", "מה להביא", "למי הסיור מתאים", "מדיניות ביטולים"]) {
+  for (const name of ["הרשמה", "מה להביא", "למי הסיור מתאים", "מדיניות ביטולים"]) {
     await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+  }
+  // These titles are not shown (Meron, 02/12/2026), but stay in the page for screen readers.
+  for (const name of ["הסיפור", "כדאי לדעת"]) {
+    const heading = page.getByRole("heading", { name, exact: true });
+    await expect(heading).toBeAttached();
+    expect((await heading.boundingBox()).width).toBeLessThanOrEqual(1);
   }
   // Nothing sticks out sideways.
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
@@ -89,7 +95,7 @@ test("the booking box is under the title on a phone, and in a side column on a d
 test("on a desktop the booking box stays in view while reading", async ({ page }) => {
   test.skip(page.viewportSize().width < 900, "the side column exists only on wide screens");
   await page.goto(PATH);
-  await page.locator("#know-title").evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "start" }));
+  await page.getByRole("heading", { name: "מדיניות ביטולים" }).evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "start" }));
   await expect(page.locator("#booking")).toBeInViewport();
 });
 

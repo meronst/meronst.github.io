@@ -4,7 +4,8 @@
    so the layout follows the right-to-left direction by itself.
    ============================================================ */
 
-/* Read by screen readers, not shown on screen. */
+/* Read by screen readers, not shown on screen. The story, gallery and "what to know" titles use it:
+   the headings stay for people who move through the page by headings, but the text speaks for itself. */
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
@@ -83,7 +84,7 @@
 
 .tour-section { margin-block-start: 40px; }
 .tour-section h2 { color: var(--wine); margin-block-end: 14px; }
-.tour-section h3 { margin-block: 20px 8px; }
+.tour-section h3 { color: var(--wine); margin-block: 20px 8px; }
 .tour-section p { margin-block-end: 16px; }
 .tour-section ul, .tour-section ol { padding-inline-start: 24px; margin-block-end: 16px; }
 .tour-route li { margin-block-end: 6px; }

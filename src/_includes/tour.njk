@@ -49,7 +49,7 @@ layout: base.njk
       </section>
 
       <section class="tour-section" aria-labelledby="story-title">
-        <h2 id="story-title">{{ strings.tour.story }}</h2>
+        <h2 id="story-title" class="visually-hidden">{{ strings.tour.story }}</h2>
         {{ content | safe }}
       </section>
 
@@ -66,7 +66,7 @@ layout: base.njk
 
       {%- if gallery %}
       <section class="tour-section" aria-labelledby="gallery-title">
-        <h2 id="gallery-title">{{ strings.tour.gallery }}</h2>
+        <h2 id="gallery-title" class="visually-hidden">{{ strings.tour.gallery }}</h2>
         <ul class="tour-gallery">
           {%- for picture in gallery %}
           <li><img src="{{ picture.src }}" alt="{{ picture.alt }}" loading="lazy"></li>
@@ -76,7 +76,7 @@ layout: base.njk
       {%- endif %}
 
       <section class="tour-section" aria-labelledby="know-title">
-        <h2 id="know-title">{{ strings.tour.know }}</h2>
+        <h2 id="know-title" class="visually-hidden">{{ strings.tour.know }}</h2>
         <h3>{{ strings.tour.bring }}</h3>
         {%- if bring %}
         <ul>
