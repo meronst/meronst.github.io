@@ -3,6 +3,6 @@
   "contactUrl": "/tours.html#contact",
   "whatsappUrl": "https://wa.me/972546488789",
   "salesOpen": false,
-  "cancellationPolicyFinal": false,
+  "cancellationPolicyFinal": true,
   "waitlistUrl": "https://forms.gle/hDEEkmcdwpZ8iY8j9"
 }

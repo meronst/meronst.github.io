@@ -87,8 +87,8 @@ become bold; any HTML is shown as text.
 ## 4. Site settings (`site.json`)
 | Setting | Purpose |
 |---|---|
-| `salesOpen` | `false` until the checks in requirements §8 are done |
-| `cancellationPolicyFinal` | `false` until the policy text (sent by Meron on 02/12/2026) has been checked against consumer protection law (MT-17) |
+| `salesOpen` | `false` until Meron opens sales: the last switch. Put `registrationUrl` in the tour file at the same time |
+| `cancellationPolicyFinal` | `true` since 02/12/2026: Meron accepted the policy text ("OK for now"), without a separate legal check (MT-17). Set it back to `false` if the text is in doubt |
 | `waitlistUrl` | address of the waiting-list Google Form; required |
 
 **Sales guard:** the production build includes the registration link only if both `salesOpen` and
