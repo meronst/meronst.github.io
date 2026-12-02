@@ -122,12 +122,12 @@ test("on a phone, a button in the hero jumps to the booking box", async ({ page 
   // Reachable without scrolling.
   await expect(jump).toBeInViewport({ ratio: 1 });
   await jump.click();
-  // Not just on screen: the box's heading must not be hidden behind the fixed header.
+  // Not just on screen: the top of the box must not be hidden behind the fixed header.
   await expect
     .poll(async () => {
       const header = await page.locator(".site-header").boundingBox();
-      const title = await page.locator("#booking-title").boundingBox();
-      return title.y - (header.y + header.height);
+      const box = await page.locator("#booking").boundingBox();
+      return box.y - (header.y + header.height);
     })
     .toBeGreaterThanOrEqual(0);
   await expect(page.locator("#booking")).toBeInViewport();
