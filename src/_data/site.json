@@ -2,7 +2,7 @@
   "url": "https://meron.tours",
   "contactUrl": "/tours.html#contact",
   "whatsappUrl": "https://wa.me/972546488789",
-  "salesOpen": false,
+  "salesOpen": true,
   "cancellationPolicyFinal": true,
   "waitlistUrl": "https://forms.gle/hDEEkmcdwpZ8iY8j9"
 }

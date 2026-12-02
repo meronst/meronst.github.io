@@ -92,6 +92,10 @@ before(() => {
   // Inside the project, because Eleventy expects its input folder to be under the folder it runs in.
   workDir = mkdtempSync(join(root, ".test-src-"));
   cpSync(join(root, "src"), workDir, { recursive: true });
+  // These tests are about the page, not about whether sales are open (tests/build/booking.test.js covers that), so the
+  // sales settings are fixed here: closed, whatever site.json says today.
+  const siteFile = join(workDir, "_data", "site.json");
+  writeFileSync(siteFile, JSON.stringify({ ...JSON.parse(readFileSync(siteFile, "utf8")), salesOpen: false, cancellationPolicyFinal: true }));
   writeFileSync(join(workDir, "tours", "fixture.md"), fixture);
   writeFileSync(join(workDir, "tours", "full.md"), fullFixture);
   // The same tour with a date but no route and no registration address.

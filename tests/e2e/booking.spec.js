@@ -32,7 +32,10 @@ async function tourDate(page) {
 test("on the day of the tour the page still shows the upcoming state", async ({ page }) => {
   const date = await tourDate(page);
   await openAt(page, PATH, date, "20:59");
-  await expect(page.locator("#booking")).toContainText("ההרשמה תיפתח בקרוב");
+  // Whether registration is open or about to open depends on site.json: either way it is not "past" yet.
+  const box = page.locator("#booking");
+  await expect(box).toHaveAttribute("data-state", /^(open|coming-soon)$/);
+  await expect(box).not.toContainText("הסיור התקיים");
   await expect(page.locator(".tour-jump")).toHaveText("להרשמה");
 });
 
