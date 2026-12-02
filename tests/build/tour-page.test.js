@@ -214,12 +214,11 @@ test("the quote link for private groups leads to the contact form", () => {
 test("without a date, the booking box offers to get in touch about the next one", () => {
   assert.match(html, /המועד הבא טרם נקבע/);
   assert.doesNotMatch(html, /ההרשמה תיפתח בקרוב/);
-  assert.match(html, /<a class="tour-jump[^"]*" href="#booking"[^>]*>לפרטים על המועד הבא<\/a>/);
 });
 
 test("with a date, the booking box says registration will open soon, and has no registration link while sales are closed", () => {
   assert.match(fullHtml, /ההרשמה תיפתח בקרוב/);
-  assert.match(fullHtml, /<a class="tour-jump[^"]*" href="#booking"[^>]*>להרשמה<\/a>/);
+  assert.doesNotMatch(fullHtml, /tour-jump/);
   assert.doesNotMatch(fullHtml, /forms\.gle|abc123/i);
 });
 

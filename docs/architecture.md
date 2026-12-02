@@ -198,9 +198,9 @@ instant: it waits for the checks and the deploy.
 ## 9. Non-functional
 - **RTL and mobile:** `lang="he" dir="rtl"`, logical CSS properties, `<bdi>` around dates and times, dates shown as
   dd/MM/yyyy.
-- **Booking on phones:** the box sits directly under the title. The hero is kept short, with a button in it that
-  jumps to the box ("להרשמה", or "לפרטים על המועד הבא" without a date), to meet "reachable without scrolling past
-  the hero". From 900px wide, the box moves to a side column that stays in view, and the button is hidden.
+- **Booking on phones:** the box sits directly under the title, on the first screen, so the hero has no button that jumps
+  to it (removed in v3.1, MT-35; a test checks the box is on the first screen). From 900px wide, the box moves to a side
+  column that stays in view. The registration button is repeated at the end of the page (MT-33).
 - **Way back:** each tour page has the same breadcrumb as the category pages: טיולים › מיוחדים › the tour.
 - **SEO:** unique title, description, canonical URL and Open Graph image per tour page; sitemap generated.
 - **Performance:** sized, compressed images; lazy gallery; no third-party code or request on the generated pages (fonts are self-hosted, MT-29).
