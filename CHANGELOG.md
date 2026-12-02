@@ -23,6 +23,7 @@ Tour pages and registration. Goes live at the cutover (docs/architecture.md §7)
   and the other titles are wine-colored [MT-27].
 - The gallery photos have no alt text (marked as decoration) at Meron's request.
 - `sitemap.xml` and `tours/featured.html` are generated (see docs/release-comparison.md).
+- `lectures.html` no longer ends with 1,537 stray NUL bytes after `</html>`, so Git treats it as text [MT-19].
 - The copyright line in the footer is brighter on every page, to reach the 4.5:1 contrast WCAG AA asks for [MT-21].
 - The generated pages serve their fonts themselves instead of loading them from Google: no third-party request, and no visitor address shared with Google [MT-29].
 

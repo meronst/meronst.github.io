@@ -3,13 +3,15 @@
 Run on 02/12/2026 (S11, MT-12) against https://meron.tours, with `npm run compare-live` after a clean build
 (delete `_site`, then `npm run build`). Run it again right before the cutover: `main` may have changed since.
 
-**Result: 83 files are byte-for-byte the same as live, 2 files change, 20 are new, and no live page is missing.** (Updated for the self-hosted fonts, MT-29.)
+**Result: 83 files are byte-for-byte the same as live, 4 files change, 20 are new, and no live page is missing.** (Updated for the self-hosted fonts, MT-29.)
 The script lists "missing" pages from the live `sitemap.xml`, and exits with an error if there is any.
 
-## Changed (2) — both expected
+## Changed (4) — all expected
 | File | Why it changes |
 |---|---|
 | `tours/featured.html` | Now generated from the tour data files. Same cards, but the page uses the shared header, footer and styles (`assets/tour.css`), has a skip link, `type="button"` and hidden decorative icons, and links with `/tours.html` instead of `../tours.html`. Its inline `<style>` block moved into `assets/tour.css`. Before the cutover, check that every card on the live page is a data file in `src/tours/` (see the note in architecture §7). |
+| `assets/site.css` | The footer copyright line is brighter, to reach the 4.5:1 contrast WCAG AA asks for (MT-21). |
+| `lectures.html` | The 1,537 NUL bytes after `</html>` are cut off (MT-19). The page itself is unchanged. |
 | `sitemap.xml` | Now generated. The only change today is the new entry for `/tours/mar-saba.html`. |
 
 ## New (20) — all expected
