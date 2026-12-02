@@ -14,7 +14,8 @@
     "test": "node --test \"tests/{unit,build}/**/*.test.js\"",
     "test:unit": "node --test \"tests/unit/**/*.test.js\"",
     "test:build": "node --test \"tests/build/**/*.test.js\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "compare-live": "node scripts/compare-live.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",

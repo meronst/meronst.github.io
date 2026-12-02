@@ -155,21 +155,33 @@ lines. HTML linting (`scripts/lint-html.mjs`) and automated accessibility checks
 hand-written pages are not held to them. The accessibility check skips the header logo text.
 
 **Placeholders:** unfinished tour text is marked `[להשלמה]`. A PR into `main` fails while a published page still
-contains the marker; `deploy.yml` must run the same check (S11). Automated checks don't prove IS 5568 compliance: the pilot also gets a manual keyboard, screen reader and
+contains the marker; `deploy.yml` runs the same check before it publishes. Automated checks don't prove IS 5568 compliance: the pilot also gets a manual keyboard, screen reader and
 phone check, including the way to the real form and PayBox and back.
 
 **Ruleset:** `pre-merge gate` requires all seven checks. It targets `release/**` from S2. `main` is added at the v3.0
 release, once the workflow is on `main`: before that, a hotfix PR into `main` would wait for checks that never run.
 
-**`deploy.yml`:** on push to `main`: install, test, build, upload `_site/`, deploy.
+**`deploy.yml`:** on a push to `main` (or a manual run on `main`): install, unit tests, build, build tests with
+`RELEASE_CHECK=1` (no placeholder text), upload `_site/`, deploy. The full E2E run isn't repeated: the pre-merge gate
+already ran it on the PR into `main`. The build job can only read; the deploy job has only `pages: write` and
+`id-token: write`. A new push waits for a running deploy and never cancels it. The workflow never sets
+`PREVIEW_BOOKING` or `BOOKING_TODAY` (`tests/build/deploy-workflow.test.js` checks this and the rules above). If
+any step fails, nothing is published and the current site stays. It does nothing useful until the Pages source is
+switched to "GitHub Actions": until then Pages still publishes the `main` branch directly.
+
+**Compare with the live site:** `npm run compare-live` (after deleting `_site` and building) fetches every built file
+from the live site and lists what is the same, changed, new, and any page on the live sitemap that the build lacks. The
+result of the first run, with the reason for every difference, is in `docs/release-comparison.md`.
 
 **Cutover at the v3.0 release (once):**
-1. Build locally and compare `_site/` with the live site's pages.
+1. Build from a clean folder and run `npm run compare-live`. Every difference must be listed in
+   `docs/release-comparison.md`; update that file if `main` changed since.
 2. Meron: Settings → Pages → Source → **GitHub Actions**.
 3. Merge `release/v3.0` → `main`; the deploy workflow runs.
 4. Check the custom domain and HTTPS in Pages settings, then smoke-test the old pages, the featured page, the pilot
    page and the sitemap.
-5. Rollback: revert the release merge and set the Pages source back to the `main` branch.
+5. Rollback: revert the release merge on `main` (the deploy runs again and publishes the old files). If the
+   deploy itself is broken: Settings → Pages → Source → "Deploy from a branch" → `main`.
 
 Until the release, `main` keeps deploying as today. **A card added to `tours/featured.html` on `main` before then must
 also be added as a tour data file on the release branch.**

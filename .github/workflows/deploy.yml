@@ -1,0 +1,55 @@
+# Deploy: on every push to main, test the code, build the site and publish it to GitHub Pages.
+# It does nothing until the Pages source is switched to "GitHub Actions" (docs/architecture.md section 7, cutover).
+# If any step fails, nothing is deployed and the site that is live now stays as it is.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  # Lets Meron re-run a deploy by hand (Actions tab) after a failure that wasn't the code's fault.
+  workflow_dispatch:
+
+# Least privilege: the build job may only read. The deploy job asks for more, below.
+permissions:
+  contents: read
+
+# One deploy at a time. A newer push waits instead of cancelling a deploy that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and build
+    # A manual run from another branch would build that branch: only main is ever published.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: make test-unit
+      - run: make build
+      - run: make test-build
+        env:
+          # The live site must not contain placeholder text. The same check the pre-merge gate runs for main.
+          # The booking preview flag and a made-up date are never set here: the live site uses the real ones.
+          RELEASE_CHECK: "1"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    # These two permissions are what the Pages deploy needs, and nothing else.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

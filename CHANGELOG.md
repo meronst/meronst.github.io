@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to meron.tours. Newest first. Jira keys are in brackets.
+
+## v3.0 — in progress (release branch `release/v3.0`, not live yet)
+Tour pages and registration. Goes live at the cutover (docs/architecture.md §7).
+
+### Added
+- Dedicated tour pages generated from one data file per tour (`src/tours/*.md`), with Eleventy 3. The first is the Mar Saba
+  Lights Trek, with a photo gallery, route, what to know and a cancellation policy [MT-3, MT-6, MT-13, MT-17].
+- The featured tours page and `sitemap.xml` are built from the same data [MT-7, MT-26].
+- Registration by a Google Form per tour, payment by PayBox from the form's confirmation message, and one waiting-list
+  form. Five booking states on the page: no date, coming soon, open, sold out, past [MT-8, MT-9, MT-10].
+  A sales guard keeps the registration link off the live site until Meron opens sales.
+- Checks on every pull request (conventions, RTL, secret scan, lint, unit, build, E2E) [MT-3].
+- `deploy.yml`: tests, builds and publishes the site to GitHub Pages on every push to `main` [MT-12].
+- `npm run compare-live`: compares the built site with the live one before the cutover [MT-12].
+
+### Changed
+- The registration partner is Google Forms + PayBox, not Tickchak (5% fee) — ADR 0004.
+- On tour pages the "story", "gallery" and "what to know" titles are hidden from sight (kept for screen readers),
+  and the other titles are wine-colored [MT-27].
+- The gallery photos have no alt text (marked as decoration) at Meron's request.
+- `sitemap.xml` and `tours/featured.html` are generated (see docs/release-comparison.md).
+
+### Before it goes live
+- Meron: legal check of the cancellation text, accountant's answer on PayBox receipts and refunds [MT-16, MT-17].
+- Meron: switch Pages to "GitHub Actions" at the cutover.
+
+## v2.0
+Earlier release: new pages, assets and images for lectures and tours (hand-written HTML, published from `main`).
