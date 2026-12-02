@@ -128,5 +128,3 @@
   padding-block: 2px; padding-inline: 12px; font-size: 14px;
 }
 
-/* The copyright line in site.css is too faint on the dark footer for WCAG AA (4.5:1); brighter here. */
-.site-footer .footer-copy { color: rgba(250, 245, 236, 0.65); }

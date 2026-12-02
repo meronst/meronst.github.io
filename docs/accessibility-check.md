@@ -25,7 +25,7 @@ Target: IS 5568 / WCAG 2.1 AA. Automated checks do not prove compliance: the man
 |---|---|---|
 | MT-30 | Featured page: the carousel controls stuck out 1 px at 320 px wide with the fallback font | Fixed in this PR, with a regression test |
 | MT-29 | Every page loads fonts from Google: a third-party request, which requirements §Performance says tour pages must not have, and it shares the visitor's address with Google | Open. Fix needs the two font families downloaded and served from `fonts/`: needs Meron's OK |
-| MT-21 | Footer contrast on the old pages | Open (already known) |
+| MT-21 | Footer copyright line contrast on the old pages | Fixed, with a test on all ten pages |
 | - | Gallery photos have no alt text, at Meron's request. Screen readers skip them (empty `alt`). IS 5568 expects informative photos to be described | Accepted by Meron, 02/12/2026 |
 
 ## Still manual: Meron, before sales open
