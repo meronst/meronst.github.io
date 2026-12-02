@@ -105,7 +105,7 @@ for (const state of Object.keys(fixtures)) {
 
 test("open: the registration button is a link with a visible focus ring, reachable with the Tab key", async ({ page }) => {
   await page.goto(`${base}/tours/a11y-open.html`);
-  const button = page.getByRole("link", { name: "להרשמה" }).last();
+  const button = page.getByRole("link", { name: "להרשמה ותשלום" });
   await expect(button).toHaveAttribute("href", REGISTRATION);
   // Tab through the page until the button is focused (it must be reachable, and in a sensible number of steps).
   let steps = 0;

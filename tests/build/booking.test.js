@@ -126,8 +126,8 @@ describe("the five states, with sales open", () => {
 
   const expected = {
     "no-date": { state: "no-date", message: /המועד הבא טרם נקבע/, jump: "לפרטים על המועד הבא", cardDate: null },
-    future: { state: "open", message: /לחצו לתשלום והרשמה/, jump: "להרשמה", cardDate: "01/04/2027", badge: "להרשמה" },
-    today: { state: "open", message: /לחצו לתשלום והרשמה/, jump: "להרשמה", cardDate: "10/03/2027", badge: "להרשמה" },
+    future: { state: "open", message: /booking-register[^>]*>להרשמה ותשלום</, jump: "להרשמה", cardDate: "01/04/2027", badge: "להרשמה" },
+    today: { state: "open", message: /booking-register[^>]*>להרשמה ותשלום</, jump: "להרשמה", cardDate: "10/03/2027", badge: "להרשמה" },
     "sold-out": { state: "sold-out", message: /אזלו המקומות\.[\s\S]*לרשימת המתנה - מלאו את הטופס\./, jump: "לפרטים על המועד הבא", cardDate: "02/04/2027", badge: "אזלו המקומות" },
     past: { state: "past", message: /הסיור התקיים — רוצים לשמוע על המועד הבא\?/, jump: "לפרטים על המועד הבא", cardDate: null },
   };

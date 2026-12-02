@@ -5,11 +5,11 @@
 #}
 {%- set upcoming = booking != "no-date" and booking != "past" %}
 <section class="booking-box" id="booking" aria-labelledby="booking-title" data-state="{{ booking }}"{% if upcoming %} data-tour-date="{{ date }}"{% endif %}>
-  <h2 id="booking-title">{{ strings.booking.title }}</h2>
+  {#- The title is for screen readers only (MT-33): sighted visitors see the button or the message itself. #}
+  <h2 id="booking-title" class="visually-hidden">{{ strings.booking.title }}</h2>
   <div class="booking-content">
     {%- if booking == "open" %}
     <a class="btn btn-dark booking-register" href="{{ registrationUrl }}">{{ strings.booking.register }}</a>
-    <p>{{ strings.booking.openHelp }}</p>
     <a class="booking-form-link" href="{{ site.contactUrl }}">{{ strings.booking.contactForm }}</a>
     {%- elif booking == "sold-out" %}
     <p class="booking-status">{{ strings.booking.states["sold-out"].status }}</p>

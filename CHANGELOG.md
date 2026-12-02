@@ -2,8 +2,13 @@
 
 All notable changes to meron.tours. Newest first. Jira keys are in brackets.
 
-## v3.0 — in progress (release branch `release/v3.0`, not live yet)
-Tour pages and registration. Goes live at the cutover (docs/architecture.md §7).
+## Unreleased
+
+### Changed
+- Booking box: no visible title (screen readers still get it), and the button reads "להרשמה ותשלום" in place of the line under it [MT-33].
+
+## v3.0 — released 03/12/2026
+Tour pages and registration.
 
 ### Added
 - Dedicated tour pages generated from one data file per tour (`src/tours/*.md`), with Eleventy 3. The first is the Mar Saba
