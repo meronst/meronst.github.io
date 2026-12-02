@@ -54,7 +54,8 @@ test("every gallery picture loads", async ({ page }) => {
   for (const picture of await pictures.all()) {
     await picture.scrollIntoViewIfNeeded();
     await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-    expect(await picture.getAttribute("alt")).toBeTruthy();
+    // Pictures without alt text are marked as decoration: the attribute is there, and empty.
+    expect(await picture.getAttribute("alt")).not.toBeNull();
   }
 });
 

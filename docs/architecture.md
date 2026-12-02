@@ -56,7 +56,7 @@ The file name is the slug: `src/tours/mar-saba.md` → `/tours/mar-saba.html`. T
 | `ogImage` | optional | defaults to `image.src` |
 | `meetingPoint`, `difficulty`, `distance`, `ages` | if `hasPage` | detail chips |
 | `route` (list) | optional | route of the day; without it the page has no route section |
-| `gallery` (list of `src`, `alt`) | optional | |
+| `gallery` (list of `src`, optional `alt`) | optional | a picture without `alt` is marked as decoration (`alt=""`), so screen readers skip it |
 | `bring` (list) | optional | "what to know"; without it the page says the list is sent to participants after registration |
 | `suitability` | if `hasPage` | "what to know" |
 | `date`, `time` | optional, together | an open date; needs `hasPage: true` |

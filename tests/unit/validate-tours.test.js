@@ -102,9 +102,10 @@ describe("missing fields", () => {
     assertOneError({ ...card(), image: { alt: "תמונה" } }, "image.src", /is required/);
   });
 
-  test("a gallery picture needs alt, and is named by its position", () => {
+  test("a gallery picture can leave out alt, and is named by its position", () => {
     const gallery = [{ src: "/images/tours/b.jpg", alt: "x" }, { src: "/images/tours/c.jpg" }];
-    assertOneError({ ...paged(), gallery }, "gallery[2].alt", /is required/);
+    assert.deepEqual(errorsFor({ ...paged(), gallery }), []);
+    assertOneError({ ...paged(), gallery: [{ src: "/images/tours/b.jpg" }, { alt: "x" }] }, "gallery[2].src", /is required/);
   });
 
   test("date and time go together", () => {
