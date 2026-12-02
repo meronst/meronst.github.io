@@ -52,6 +52,19 @@ test("the Mar Saba page has no automatically detectable accessibility problems",
   expect(problems).toEqual([]);
 });
 
+// WCAG 1.4.10 (reflow): at 320 px wide, which is also a 1280 px screen zoomed to 400%, the page must not need
+// sideways scrolling.
+for (const path of [PATH, "/tours/featured.html"]) {
+  test(`${path} has no sideways scrolling at 320 px wide`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(path);
+    // Polled: while the page's fade-in animations run, a moving block can briefly stick out.
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), { timeout: 3000 })
+      .toBeLessThanOrEqual(0);
+  });
+}
+
 test("every gallery picture loads", async ({ page }) => {
   await page.goto(PATH);
   const pictures = page.locator(".tour-gallery img");

@@ -8,7 +8,7 @@ layout: base.njk
 #}
 <main id="content">
   <div class="tour-hero">
-    <img src="{{ image.src }}" alt="{{ image.alt }}">
+    <img src="{{ image.src }}" alt="{{ image.alt }}" fetchpriority="high">
     <div class="tour-hero-text">
       <div class="container">
         <nav class="breadcrumb" aria-label="{{ strings.breadcrumb.label }}">
@@ -69,7 +69,7 @@ layout: base.njk
         <h2 id="gallery-title" class="visually-hidden">{{ strings.tour.gallery }}</h2>
         <ul class="tour-gallery">
           {%- for picture in gallery %}
-          <li><img src="{{ picture.src }}" alt="{{ picture.alt }}" loading="lazy"></li>
+          <li><img src="{{ picture.src }}" alt="{{ picture.alt }}" loading="lazy" decoding="async"></li>
           {%- endfor %}
         </ul>
       </section>

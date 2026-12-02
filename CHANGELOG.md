@@ -15,6 +15,7 @@ Tour pages and registration. Goes live at the cutover (docs/architecture.md §7)
 - Checks on every pull request (conventions, RTL, secret scan, lint, unit, build, E2E) [MT-3].
 - `deploy.yml`: tests, builds and publishes the site to GitHub Pages on every push to `main` [MT-12].
 - `npm run compare-live`: compares the built site with the live one before the cutover [MT-12].
+- Accessibility checks of every booking state and of reflow at 320 px; the hero loads first and the gallery loads lazily. The record of the pass, and the manual check that is left for Meron, are in docs/accessibility-check.md [MT-11, MT-30].
 
 ### Changed
 - The registration partner is Google Forms + PayBox, not Tickchak (5% fee) — ADR 0004.
