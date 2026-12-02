@@ -36,7 +36,6 @@ test("on the day of the tour the page still shows the upcoming state", async ({ 
   const box = page.locator("#booking");
   await expect(box).toHaveAttribute("data-state", /^(open|coming-soon)$/);
   await expect(box).not.toContainText("הסיור התקיים");
-  await expect(page.locator(".tour-jump")).toHaveText("להרשמה");
 });
 
 test("the day after, an already-built page switches to past", { tag: "@smoke" }, async ({ page }) => {
@@ -46,7 +45,6 @@ test("the day after, an already-built page switches to past", { tag: "@smoke" },
   await expect(box).toContainText("הסיור התקיים — רוצים לשמוע על המועד הבא?");
   await expect(box).not.toContainText("ההרשמה תיפתח בקרוב");
   await expect(box.locator(".booking-whatsapp")).toBeVisible();
-  await expect(page.locator(".tour-jump")).toHaveText("לפרטים על המועד הבא");
 });
 
 test("the featured card shows the date until it passes", async ({ page }) => {

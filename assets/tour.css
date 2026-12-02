@@ -37,7 +37,6 @@
 .tour-hero .breadcrumb li:first-child a { padding-inline-start: 0; }
 .tour-hero-location { color: #fff; font-weight: 700; margin-block-end: 6px; }
 .tour-hero h1 { color: #fff; font-size: clamp(30px, 5vw, 52px); }
-.tour-jump { margin-block-start: 14px; }
 
 /* One column on a phone: booking box, then the text. */
 .tour-layout {
@@ -51,7 +50,6 @@
   .tour-side { grid-column: 2; grid-row: 1; }
   /* Sticky: the box stays in view, below the header, while the text scrolls. */
   .booking-box { position: sticky; inset-block-start: 110px; }
-  .tour-jump { display: none; }
 }
 
 .booking-box {

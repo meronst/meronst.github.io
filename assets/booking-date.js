@@ -19,8 +19,5 @@
       return;
     }
     element.querySelector('.booking-content').replaceChildren(past.content.cloneNode(true));
-    // The button in the hero promised registration; now it offers news about the next date.
-    var jump = document.querySelector('.tour-jump');
-    if (jump) jump.textContent = jump.dataset.pastText;
   });
 })();

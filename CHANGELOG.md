@@ -2,11 +2,12 @@
 
 All notable changes to meron.tours. Newest first. Jira keys are in brackets.
 
-## Unreleased
+## v3.1 — released 03/12/2026
 
 ### Changed
 - Booking box: no visible title (screen readers still get it), and the button reads "להרשמה ותשלום" in place of the line under it [MT-33].
 - The registration button (or the waiting-list button) is repeated at the end of the tour page; it disappears after the date [MT-33].
+- Removed the "jump to booking" button from the hero: the box is already on the first screen of a phone [MT-35].
 
 ## v3.0 — released 03/12/2026
 Tour pages and registration.
