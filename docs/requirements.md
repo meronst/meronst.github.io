@@ -1,22 +1,23 @@
 # meron.tours v3.0 — Requirements
 
-Status: approved, 27/11/2026. Changed 30/11/2026: a link to Tickchak replaces the embedded form ([ADR 0003](decisions/0003-booking-by-link.md))
+Status: approved, 27/11/2026. Changed 30/11/2026: booking by link ([ADR 0003](decisions/0003-booking-by-link.md)). Changed 02/12/2026: a Google Form and PayBox replace Tickchak ([ADR 0004](decisions/0004-google-form-and-paybox.md))
 
 ## 1. Purpose
-Let people find a specific public tour on meron.tours, read about it on a dedicated page, and register and pay in one step,
-without Meron reconciling payments by hand (today: Google Form + Paybox link, matched manually).
+Let people find a specific public tour on meron.tours, read about it on a dedicated page, and register and pay through a short
+path from that page: the registration form, then PayBox. Meron still matches payments to registrations by hand
+([ADR 0004](decisions/0004-google-form-and-paybox.md)).
 
 ## 2. Users and roles
 | Role | Who | Needs |
 |---|---|---|
-| Visitor / buyer | Individuals and families joining an open tour | Understand the tour, see date/price/places, pay fast on a phone |
+| Visitor / buyer | Individuals and families joining an open tour | Understand the tour, see the date, register and pay fast on a phone |
 | Organization buyer | Welfare managers, schools, senior clubs, Scout coordinators | Not online payment: a clear path to a quote/contact for a private group |
-| Owner | Meron | Publish a tour by adding one data entry; see who registered; no manual payment matching |
+| Owner | Meron | Publish a tour by adding one data entry; see who registered (the form's responses) |
 
 ## 3. Scope decisions (agreed)
 - Online payment for **open public tours only** (fixed date, price per person, limited places). Private/company groups keep the quote/contact form.
-- Ticketing and payment provider: **Tickchak** (5% fee). **Meron absorbs the fee**: no service fee is added for the buyer. Tickchak hosts registration and checkout on its own page; the site links to it. No card data touches meron.tours.
-- Registration and payment happen **in one step** on the Tickchak page (name, phone, number of participants, payment).
+- Registration is a **Google Form** per tour; payment is a **PayBox** link that the form's confirmation message leads to. The site links to the form. No payment or personal data touches meron.tours. (Tickchak, chosen on 27/11/2026, was dropped on 02/12/2026 over its 5% fee: [ADR 0004](decisions/0004-google-form-and-paybox.md).)
+- Registration and payment are **two steps**: the form (name, phone, number of participants), then PayBox.
 - One **page template + one data file per tour**. Adding a tour = adding one entry; the page is generated from it.
 - Site stays **static on GitHub Pages**. No backend in v3.0.
 
@@ -28,21 +29,21 @@ without Meron reconciling payments by hand (today: Google Form + Paybox link, ma
 - Desktop: booking box in the side column. Phone: booking box directly under the title.
 - SEO: unique `<title>`, description, Open Graph image per tour; tour added to `sitemap.xml`.
 
-### F2 — Tickchak booking box
-- A "להרשמה" button that opens the tour's registration page on Tickchak. Each tour has its own address (`tickchakUrl`).
-- Under the button, the box says "לחצו לתשלום והרשמה" (Meron's wording, 30/11/2026; it doesn't name Tickchak). No Tickchak script or frame is loaded on meron.tours.
-- Ticket types and prices are defined **only in Tickchak** (single source of truth); the page does not duplicate them.
-- Payment methods as offered by Tickchak (credit card, Bit, Apple/Google Pay — to be confirmed in setup).
-- Buyer receives Tickchak's SMS + digital ticket + pre-tour reminder.
+### F2 — Registration box
+- A "להרשמה" button that opens the tour's registration Google Form. Each tour has its own address (`registrationUrl`).
+- Under the button, the box says "לחצו לתשלום והרשמה" (Meron's wording, 30/11/2026). No third-party script or frame is loaded on meron.tours.
+- The price lives **only in the form and the PayBox link**; the page does not duplicate it.
+- The form's confirmation message holds the PayBox link. The payment address is not on our site.
+- The form carries the cancellation policy and a purpose line for the personal details (§8).
 
-### F3 — Max tickets and sold out
-- Max number of tickets is set per event in Tickchak.
-- When sold out, Tickchak stops sales; the tour page shows a clear "אזלו המקומות" state and the waiting-list option (F4).
-- How the page knows: the tour data file has an **optional `soldOut` flag**; when Meron sets it and republishes, the page shows the sold-out state and the waiting list. The flag never holds a seat count or capacity. Until it is set, the button still leads to Tickchak's page (check what that page shows when sold out, §8).
+### F3 — Max places and sold out
+- Meron counts the registrations in the form's responses. When the places are gone he sets `soldOut` and republishes.
+- The tour page then shows a clear "אזלו המקומות" state and the waiting-list option (F4). The flag never holds a seat count or capacity.
+- Until it is set, the button still leads to the form. Meron can also stop the form from accepting responses.
 
 ### F4 — Waiting list
-- When a tour is sold out, the visitor can join a waiting list (name, phone, number of places).
-- Preferred: Tickchak's own waiting list, if it has one (not yet confirmed). **Fallback:** a **Google Form** for the waiting list, offered on the page only when the tour is sold out.
+- When a tour is sold out, the visitor can join a waiting list (name, phone, number of places, which tour).
+- One **Google Form** serves all tours (`waitlistUrl` in `site.json`). It is offered on the page only when the tour is sold out, with a purpose line.
 - Meron is notified of each waiting-list entry and offers freed places manually (in order of signup).
 
 ### F5 — Tour listing integration
@@ -50,23 +51,22 @@ without Meron reconciling payments by hand (today: Google Form + Paybox link, ma
 - Past tours: page stays online (SEO), booking box replaced by "הסיור התקיים — רוצים לשמוע על המועד הבא?" + WhatsApp/contact link.
 
 ### F6 — Publishing a tour (owner flow)
-1. Create the event's registration page in Tickchak (date, ticket types, prices, max tickets, cancellation policy).
-2. Add one data entry (slug, title, date, time, meeting point, difficulty, story, optional route, images, optional `soldOut`; the Tickchak page's address once it exists).
+1. Create the event's registration Google Form (price, cancellation policy and purpose line in it; the PayBox link in its confirmation message).
+2. Add one data entry (slug, title, date, time, meeting point, difficulty, story, optional route, images, optional `soldOut`; the form's address when sales open).
 3. Build/publish → page live, listed on the featured page and in the sitemap.
 
 ## 5. Non-functional
 - Hebrew, RTL-first; CSS logical properties; fonts as in the current site (Assistant, Frank Ruhl Libre).
 - Mobile-first: booking reachable without scrolling past the hero on a phone viewport.
-- Accessibility: IS 5568 / WCAG 2.1 AA for everything we build (Tickchak's page is Tickchak's responsibility, but we check the way to it and back on a phone).
-- Privacy: meron.tours collects no personal data for bookings (Tickchak does). The waiting-list fallback, if used, collects name + phone only, with a purpose line and deletion after the tour date.
-- Performance: tour pages load no Tickchak code.
+- Accessibility: IS 5568 / WCAG 2.1 AA for everything we build (the Google Form and PayBox are theirs, but we check the way to them and back on a phone).
+- Privacy: meron.tours collects no personal data for bookings. The registration and waiting-list forms collect name and phone (and the number of places), with a purpose line; waiting-list details are deleted after the tour date.
+- Performance: tour pages load no third-party code.
 - No secrets in the repo.
 
 ## 6. Out of scope (v3.0)
 - Our own backend, database or live seat counter.
 - Online payment for private/company groups, lectures, or deposits.
-- Coupons/discount logic beyond what Tickchak offers.
-- Migrating past Paybox/Google Form registrations.
+- Coupons or discount logic.
 
 ## 7. Decisions on the Phase 1 questions (27/11/2026)
 | # | Question | Decision |
@@ -78,9 +78,12 @@ without Meron reconciling payments by hand (today: Google Form + Paybox link, ma
 | 5 | Sold-out state | Check Tickchak's page; keep an optional `soldOut` flag in the tour data (F3) |
 | 6 | Pilot tour | "טרק האורות של מר-סבא" (Mar Saba lights trek) |
 
+Rows 1, 2, 3 and 5 were about Tickchak. On 02/12/2026 ADR 0004 replaced it: the waiting list is a Google Form, there is no platform fee, and the receipt question (§8) is now about PayBox.
+
 ## 8. To settle before the pilot goes on sale
 These don't block Phase 2.
-- [ ] Tickchak: is there a native waiting list?
-- [ ] Tickchak: what does the registration page show when an event is sold out?
-- [ ] Tickchak and accountant: who issues the tax receipt, and can Tickchak run on Meron's own terminal? If the answer rules Tickchak out, revisit ADR 0001.
-- [ ] Final refund/cancellation policy text, checked against consumer protection law. Until then the pages show a placeholder, and sales must not open. The same text goes on each Tickchak page, which can be reached without our site.
+- [x] Waiting list: a Google Form (received 02/12/2026).
+- [x] Registration: a Google Form per tour, whose confirmation message leads to PayBox (Meron, 02/12/2026).
+- [ ] Accountant and PayBox: who issues the tax receipt for a PayBox payment, how refunds work, and whether PayBox allows this use on Meron's account.
+- [ ] The registration form states the cancellation policy and a purpose line for the personal details.
+- [ ] Final refund/cancellation policy text, checked against consumer protection law. Until then the pages show a placeholder, and sales must not open. The same text goes on each registration form, which can be reached without our site.

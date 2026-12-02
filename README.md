@@ -16,7 +16,7 @@ npm run test:e2e   # browser tests
 ```
 
 To see the booking box with the registration button on your own computer (the live settings stay closed),
-set this before `npm run serve`, and give the tour file a `date` and a `tickchakUrl`:
+set this before `npm run serve`, and give the tour file a `date` and a `registrationUrl` (a Google Form address; a made-up one is fine):
 
 ```powershell
 $env:PREVIEW_BOOKING = "1"

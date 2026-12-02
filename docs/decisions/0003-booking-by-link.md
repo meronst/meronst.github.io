@@ -1,6 +1,6 @@
 # ADR 0003 — Booking by a link to Tickchak, not an embedded form
 
-Status: accepted, 30/11/2026 (merged in PR #37)
+Status: accepted, 30/11/2026 (merged in PR #37). Tickchak was dropped on 02/12/2026 ([ADR 0004](0004-google-form-and-paybox.md)); the idea of linking out stays
 
 ## Context
 ADR 0001 chose Tickchak, and the design embedded its form in the tour page. The embed markup was never confirmed: the

@@ -1,6 +1,6 @@
 {#
   The booking box: where a visitor registers for the tour. "booking" is the state worked out by the build
-  (lib/booking-state.js). Only the "open" state contains the registration link, which leads to Tickchak's page.
+  (lib/booking-state.js). Only the "open" state contains the registration link, which leads to the tour's registration form.
   While the date can still pass, the box also carries what to show afterwards (assets/booking-date.js).
 #}
 {%- set upcoming = booking != "no-date" and booking != "past" %}
@@ -8,8 +8,14 @@
   <h2 id="booking-title">{{ strings.booking.title }}</h2>
   <div class="booking-content">
     {%- if booking == "open" %}
-    <a class="btn btn-dark booking-register" href="{{ tickchakUrl }}">{{ strings.booking.register }}</a>
+    <a class="btn btn-dark booking-register" href="{{ registrationUrl }}">{{ strings.booking.register }}</a>
     <p>{{ strings.booking.openHelp }}</p>
+    <a class="booking-form-link" href="{{ site.contactUrl }}">{{ strings.booking.contactForm }}</a>
+    {%- elif booking == "sold-out" %}
+    <p class="booking-status">{{ strings.booking.states["sold-out"].status }}</p>
+    <p>{{ strings.booking.states["sold-out"].help }}</p>
+    <a class="btn btn-dark booking-waitlist" href="{{ site.waitlistUrl }}">{{ strings.booking.waitlist.button }}</a>
+    <p class="booking-purpose">{{ strings.booking.waitlist.purpose }}</p>
     <a class="booking-form-link" href="{{ site.contactUrl }}">{{ strings.booking.contactForm }}</a>
     {%- else %}
     {%- set message = strings.booking.states[booking] %}

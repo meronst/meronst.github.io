@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { bookingState, jerusalemDate, salesAllowed } from "../../lib/booking-state.js";
 
-const tour = { date: "2026-12-18", tickchakUrl: "https://tickchak.example/event" };
+const tour = { date: "2026-12-18", registrationUrl: "https://forms.gle/event" };
 const on = (today, allowed = true) => ({ today, allowed });
 
 describe("today's date is the date in Israel", () => {
