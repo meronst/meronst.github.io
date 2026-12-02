@@ -93,6 +93,18 @@ layout: base.njk
         {% include "cancellation-policy.njk" %}
       </section>
 
+      {#- The same button again at the end (MT-33): a visitor who read the whole page doesn't scroll back up.
+          Only for the open and sold-out states. data-tour-date lets assets/booking-date.js remove it once the date passes. #}
+      {%- if booking == "open" or booking == "sold-out" %}
+      <p class="tour-bottom-cta" data-tour-date="{{ date }}">
+        {%- if booking == "open" %}
+        <a class="btn btn-dark" href="{{ registrationUrl }}">{{ strings.booking.register }}</a>
+        {%- else %}
+        <a class="btn btn-dark" href="{{ site.waitlistUrl }}">{{ strings.booking.waitlist.button }}</a>
+        {%- endif %}
+      </p>
+      {%- endif %}
+
       <p class="tour-private"><a href="{{ site.contactUrl }}">{{ strings.tour.privateGroup }}</a></p>
     </div>
   </div>

@@ -163,6 +163,15 @@ describe("the five states, with sales open", () => {
     assert.doesNotMatch(card(guarded, "future"), /tour-badge/);
   });
 
+  test("a second button at the end of the page, only for the open and sold-out states, removed after the date", () => {
+    const bottom = (name) => page(site, name).match(/<p class="tour-bottom-cta"[^>]*>[\s\S]*?<\/p>/)?.[0];
+    for (const name of ["future", "today"]) {
+      assert.match(bottom(name), new RegExp(`data-tour-date="[\\d-]+"[\\s\\S]*href="${LINK}">להרשמה ותשלום<`));
+    }
+    assert.match(bottom("sold-out"), new RegExp(`href="${waitlistUrl}">לרשימת ההמתנה<`));
+    for (const name of ["no-date", "past"]) assert.equal(bottom(name), undefined, name);
+  });
+
   test("only the two open pages hold the link, never the featured page", () => {
     assert.deepEqual(filesWithLink(site).map((file) => file.replaceAll("\\", "/")).sort(), [
       "tours/state-future.html",
