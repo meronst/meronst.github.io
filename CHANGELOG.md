@@ -23,6 +23,7 @@ Tour pages and registration. Goes live at the cutover (docs/architecture.md §7)
   and the other titles are wine-colored [MT-27].
 - The gallery photos have no alt text (marked as decoration) at Meron's request.
 - `sitemap.xml` and `tours/featured.html` are generated (see docs/release-comparison.md).
+- The generated pages serve their fonts themselves instead of loading them from Google: no third-party request, and no visitor address shared with Google [MT-29].
 
 ### Before it goes live
 - Meron: put the cancellation text and a purpose line on each registration form, then set `salesOpen` to `true` and add `registrationUrl` to the tour file.
