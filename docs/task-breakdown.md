@@ -1,6 +1,6 @@
 # meron.tours v3.0 — Task breakdown
 
-Status: approved, 28/11/2026. Changed 30/11/2026: S7, S8, S10, M2 and M3 follow booking by link ([ADR 0003](decisions/0003-booking-by-link.md))
+Status: approved, 28/11/2026. Changed 30/11/2026: S7, S8, S10, M2 and M3 follow booking by link ([ADR 0003](decisions/0003-booking-by-link.md)). Changed 02/12/2026: S8, S9, S10 and M2–M4 follow Google Form and PayBox ([ADR 0004](decisions/0004-google-form-and-paybox.md))
 
 The Jira epic and its issues, created in project MT on 28/11/2026. Jira is the source of truth for their status.
 
@@ -61,21 +61,21 @@ data file to a checked, built tour page. The slice stops at the build because th
 - The registration link is absent unless `salesOpen` and `cancellationPolicyFinal` are both true. A build test proves it, and the
   deploy workflow can't set the preview flag.
 
-**S8. Tickchak registration link** (`booking`, `slice-3`) — needs M2
-- An address in `tickchakUrl` that isn't on Tickchak's domain stops the build, with unit tests. (S7 added the field and its `https://` check.)
-- With the real address, the Open state's "להרשמה" button (built in S7) leads to the event.
-- No page loads a Tickchak script or frame. A build test proves it.
-- A manual check on a phone with the real page: the way there and back, Hebrew, payment methods offered.
+**S8. Registration form link** (`booking`, `slice-3`)
+- `registrationUrl` replaces `tickchakUrl` (added in S7). An address that isn't a Google Form stops the build, with unit tests.
+- The Open state's "להרשמה" button leads to it, with "לחצו לתשלום והרשמה" under it.
+- No page loads a third-party script or frame. A build test proves it.
+- A manual check on a phone, when sales are about to open: the way to the real form, to PayBox and back.
 
-**S9. Sold out and waiting list** (`booking`, `slice-3`) — blocked by M3
+**S9. Sold out and waiting list** (`booking`, `slice-3`)
 - `soldOut: true` shows "אזלו המקומות" on the page and the card.
-- The waiting list (Tickchak's own, or the Google Form) is offered only in that state.
-- The form fallback shows the purpose line.
+- The waiting-list button (`waitlistUrl` in `site.json`, a Google Form address checked by the build) is offered only in that state.
+- The box shows the purpose line.
 
 ### Slice 4 — ready to release
 **S10. Accessibility and performance pass** (`quality`, `slice-4`)
 - Automated accessibility checks pass on generated pages.
-- A manual keyboard, screen reader and phone check against IS 5568 / WCAG 2.1 AA, including the way to the real Tickchak page and back, is
+- A manual keyboard, screen reader and phone check against IS 5568 / WCAG 2.1 AA, including the way to the real form and PayBox and back, is
   recorded. Each failure gets a bug ticket.
 - On a phone, booking is reachable from the hero; gallery images load lazily.
 
@@ -89,9 +89,9 @@ data file to a checked, built tour page. The slice stops at the build because th
 | ID | Task | Needed for |
 |---|---|---|
 | M1 | Mar Saba content: story, route, meeting point, difficulty, distance, ages, what to bring, suitability, photos with alt text | S3 (first draft), S5 |
-| M2 | Create a registration page on Tickchak (a test event is enough) and send its address | S8 |
-| M3 | Check Tickchak: native waiting list, what a full event's page shows. If no waiting list, create the Google Form | S9 |
-| M4 | Receipt and terminal: check with Tickchak and the accountant. A bad answer reopens ADR 0001, so check before S8 | opening sales |
+| M2 | Create the registration Google Form (its confirmation message leads to PayBox). Done 02/12/2026; the address goes into the tour file when sales open | opening sales |
+| M3 | Create the waiting-list Google Form. Done 02/12/2026 | S9 |
+| M4 | Receipt and PayBox: check with the accountant who issues the tax receipt, how refunds work, and that PayBox allows this use | opening sales |
 | M5 | Final refund/cancellation text, checked against consumer protection law | opening sales |
 
 ## Bugs already known (Jira type: Bug)

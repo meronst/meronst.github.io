@@ -29,7 +29,7 @@ const paged = () => ({
   suitability: "לכולם",
 });
 
-const dated = () => ({ ...paged(), date: "2026-12-10", time: "18:30", tickchakUrl: "https://tickchak.example/abc123" });
+const dated = () => ({ ...paged(), date: "2026-12-10", time: "18:30", registrationUrl: "https://forms.gle/abc123" });
 
 // Pretend that every image exists, except ones with "missing" in the name.
 const options = { imageExists: (src) => !src.includes("missing") };
@@ -56,10 +56,10 @@ describe("valid data", () => {
     assert.deepEqual(errorsFor(data), []);
   });
 
-  // The date is announced before registration opens, so the event may not exist in Tickchak yet.
+  // The date is announced before registration opens, so the form may not exist yet.
   test("a date doesn't need a registration address", () => {
     const data = dated();
-    delete data.tickchakUrl;
+    delete data.registrationUrl;
     assert.deepEqual(errorsFor(data), []);
   });
 
@@ -155,9 +155,26 @@ describe("wrong types and formats", () => {
     });
   }
 
-  for (const tickchakUrl of ["abc123", "tickchak.example/a", "http://tickchak.example/a", "javascript:alert(1)", 123]) {
-    test(`registration address ${tickchakUrl} is rejected`, () => {
-      assertOneError({ ...dated(), tickchakUrl }, "tickchakUrl", /https/);
+  const notForms = [
+    "abc123",
+    "forms.gle/abc",
+    "http://forms.gle/abc",
+    "https://forms.gle/",
+    "https://forms.gle.evil.example/abc",
+    "https://docs.google.com/document/d/abc",
+    "https://tickchak.example/abc",
+    "javascript:alert(1)",
+    123,
+  ];
+  for (const registrationUrl of notForms) {
+    test(`registration address ${registrationUrl} is rejected`, () => {
+      assertOneError({ ...dated(), registrationUrl }, "registrationUrl", /Google Form/);
+    });
+  }
+
+  for (const registrationUrl of ["https://forms.gle/bEAuAnJim9mpfuYU7", "https://docs.google.com/forms/d/e/abc/viewform"]) {
+    test(`registration address ${registrationUrl} is accepted`, () => {
+      assert.deepEqual(errorsFor({ ...dated(), registrationUrl }), []);
     });
   }
 
@@ -173,7 +190,7 @@ describe("date rules", () => {
   });
 
   test("a registration address needs a date", () => {
-    assertOneError({ ...paged(), tickchakUrl: "https://tickchak.example/a" }, "tickchakUrl", /needs a date/);
+    assertOneError({ ...paged(), registrationUrl: "https://forms.gle/a" }, "registrationUrl", /needs a date/);
   });
 
   test("soldOut: true needs a date", () => {

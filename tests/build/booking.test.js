@@ -13,7 +13,8 @@ const eleventy = join(root, "node_modules", "@11ty", "eleventy", "cmd.cjs");
 const temporary = [];
 const TODAY = "2027-03-10";
 // A made-up address, so that finding it anywhere in the output means a registration link got in.
-const LINK = "https://tickchak.example/guard-test";
+const { waitlistUrl } = JSON.parse(readFileSync(join(root, "src", "_data", "site.json"), "utf8"));
+const LINK = "https://forms.gle/guardTest";
 
 const tour = (name, order, extra) => `---
 title: סיור ${name}
@@ -36,7 +37,7 @@ ${extra}---
 סיפור.
 `;
 
-const dated = (date) => `date: ${date}\ntime: "09:00"\ntickchakUrl: ${LINK}\n`;
+const dated = (date) => `date: ${date}\ntime: "09:00"\nregistrationUrl: ${LINK}\n`;
 const fixtures = {
   "state-no-date.md": tour("בלי תאריך", 101, ""),
   "state-future.md": tour("עתידי", 102, dated("2027-04-01")),
@@ -112,7 +113,7 @@ describe("the five states, with sales open", () => {
     "no-date": { state: "no-date", message: /המועד הבא טרם נקבע/, jump: "לפרטים על המועד הבא", cardDate: null },
     future: { state: "open", message: /לחצו לתשלום והרשמה/, jump: "להרשמה", cardDate: "01/04/2027", badge: "להרשמה" },
     today: { state: "open", message: /לחצו לתשלום והרשמה/, jump: "להרשמה", cardDate: "10/03/2027", badge: "להרשמה" },
-    "sold-out": { state: "sold-out", message: /אזלו המקומות\.[\s\S]*לרשימת המתנה - כתבו לי\./, jump: "לפרטים על המועד הבא", cardDate: "02/04/2027", badge: "אזלו המקומות" },
+    "sold-out": { state: "sold-out", message: /אזלו המקומות\.[\s\S]*לרשימת המתנה - מלאו את הטופס\./, jump: "לפרטים על המועד הבא", cardDate: "02/04/2027", badge: "אזלו המקומות" },
     past: { state: "past", message: /הסיור התקיים — רוצים לשמוע על המועד הבא\?/, jump: "לפרטים על המועד הבא", cardDate: null },
   };
 
@@ -122,9 +123,12 @@ describe("the five states, with sales open", () => {
       assert.match(box(html), new RegExp(`data-state="${want.state}"`));
       assert.match(shown(html), want.message);
       assert.match(html, new RegExp(`<a class="tour-jump[^>]*>${want.jump}</a>`));
-      // Only the open state links to Tickchak. Every other state offers WhatsApp instead.
+      // Only the open state links to the registration form, and only the sold-out state to the waiting list.
       assert.equal(shown(html).includes(`href="${LINK}"`), want.state === "open");
-      assert.equal(shown(html).includes("booking-whatsapp"), want.state !== "open");
+      assert.equal(shown(html).includes(`href="${waitlistUrl}"`), want.state === "sold-out");
+      assert.equal(shown(html).includes("booking-purpose"), want.state === "sold-out");
+      // The open and sold-out states have their own buttons; the others offer WhatsApp.
+      assert.equal(shown(html).includes("booking-whatsapp"), !["open", "sold-out"].includes(want.state));
     });
 
     test(`${name}: the card on the featured page`, () => {
@@ -149,6 +153,15 @@ describe("the five states, with sales open", () => {
       "tours/state-future.html",
       "tours/state-today.html",
     ]);
+  });
+
+  test("no generated page loads a third-party script or frame", () => {
+    const pages = readdirSync(site, { recursive: true }).filter((file) => file.endsWith(".html"));
+    for (const file of pages) {
+      const html = read(site, file);
+      assert.doesNotMatch(html, /<iframe/i, file);
+      assert.doesNotMatch(html, /<script[^>]+src="(?:https?:)?\/\//i, file);
+    }
   });
 
   test("a date that can still pass carries what to show afterwards, and the script that checks it", () => {

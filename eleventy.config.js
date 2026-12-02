@@ -4,11 +4,13 @@
 // Two kinds of content end up in _site/:
 //   1. Templates and tour data under src/ are turned into pages (src/tours/<slug>.md -> /tours/<slug>.html).
 //   2. The existing hand-written files are copied as they are ("passthrough copy" in Eleventy terms).
+import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { copyList } from "./lib/copy-list.js";
 import { displayDate } from "./lib/format-date.js";
 import { boldText } from "./lib/rich-text.js";
+import { validateSite } from "./lib/validate-site.js";
 import { checkTourFiles, parseYaml } from "./lib/validate-tours.js";
 
 // Eleventy calls this function once at startup and passes in its settings object.
@@ -24,7 +26,10 @@ export default function (eleventyConfig) {
   // It throws if any tour file is wrong, and that stops the build before a page is written.
   const rootDir = fileURLToPath(new URL("./", import.meta.url));
   eleventyConfig.on("eleventy.before", ({ directories }) => {
-    checkTourFiles({ toursDir: join(resolve(rootDir, directories.input), "tours"), rootDir });
+    const input = resolve(rootDir, directories.input);
+    const siteProblems = validateSite(JSON.parse(readFileSync(join(input, "_data", "site.json"), "utf8")));
+    if (siteProblems.length > 0) throw new Error(`The site settings have ${siteProblems.length} problem(s):\n  ${siteProblems.join("\n  ")}`);
+    checkTourFiles({ toursDir: join(input, "tours"), rootDir });
   });
 
   // In a template, {{ date | displayDate }} shows a tour date as dd/MM/yyyy.

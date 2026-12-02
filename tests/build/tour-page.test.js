@@ -65,7 +65,7 @@ bring:
 suitability: לכולם
 date: 2026-12-10
 time: 18:30
-tickchakUrl: https://tickchak.example/abc123
+registrationUrl: https://forms.gle/abc123
 ---
 סיפור.
 `;
@@ -98,7 +98,7 @@ before(() => {
   const plainFixture = fullFixture
     .replace("order: 100", "order: 101")
     .replace("route:\n  - תחנה\n", "")
-    .replace("tickchakUrl: https://tickchak.example/abc123\n", "");
+    .replace("registrationUrl: https://forms.gle/abc123\n", "");
   writeFileSync(join(workDir, "tours", "plain.md"), plainFixture);
   const outDir = mkdtempSync(join(tmpdir(), "meron-tours-tour-"));
   try {
@@ -196,7 +196,7 @@ test("without a date, the booking box offers to get in touch about the next one"
 test("with a date, the booking box says registration will open soon, and has no registration link while sales are closed", () => {
   assert.match(fullHtml, /ההרשמה תיפתח בקרוב/);
   assert.match(fullHtml, /<a class="tour-jump[^"]*" href="#booking"[^>]*>להרשמה<\/a>/);
-  assert.doesNotMatch(fullHtml, /tickchak\.|abc123/i);
+  assert.doesNotMatch(fullHtml, /forms\.gle|abc123/i);
 });
 
 test("the WhatsApp link in the booking box names the tour", () => {
