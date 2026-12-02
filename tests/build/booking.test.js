@@ -90,6 +90,21 @@ describe("the sales guard keeps the registration link off the site", () => {
     });
   }
 
+  // The real Mar Saba file has its form address (MT-31). Built a day before its date, with the real site settings.
+  const MAR_SABA_FORM = "https://forms.gle/bEAuAnJim9mpfuYU7";
+  const marSaba = (site) => read(site, "tours/mar-saba.html");
+
+  test("Mar Saba has its real form address, but no link to it while sales are closed", () => {
+    const site = build({ salesOpen: false, cancellationPolicyFinal: true, env: { BOOKING_TODAY: "2026-12-01" } });
+    assert.doesNotMatch(marSaba(site), /forms\.gle\/bEA/);
+    assert.match(box(marSaba(site)), /data-state="coming-soon"/);
+  });
+
+  test("Mar Saba's button leads to its form once sales are open", () => {
+    const site = build({ salesOpen: true, cancellationPolicyFinal: true, env: { BOOKING_TODAY: "2026-12-01" } });
+    assert.match(box(marSaba(site)), new RegExp(`class="btn btn-dark booking-register" href="${MAR_SABA_FORM}"`));
+  });
+
   test("the local preview flag shows the link, to check the open state", () => {
     const site = build({ salesOpen: false, cancellationPolicyFinal: false, env: { PREVIEW_BOOKING: "1" } });
     assert.match(box(page(site, "future")), /data-state="open"/);
