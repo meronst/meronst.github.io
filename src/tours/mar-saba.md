@@ -17,14 +17,22 @@ distance: כ-13 ק״מ
 ages: קבוצת בוגרים. לא ילדים.
 suitability: מתאים למטיבי לכת בלבד. קבוצת בוגרים. לא ילדים.
 gallery:
+  - src: /images/tours/mar-saba/group-walking.jpg
+    alt: קבוצת מטיילים צועדת בשביל במדבר יהודה, ומאחוריה גבעות וענני שמיים
   - src: /images/tours/mar-saba/kidron-canyon.jpg
     alt: נחל קדרון, ובקצהו מנזר מר-סבא
+  - src: /images/tours/mar-saba/group-listening.jpg
+    alt: המדריך מספר לקבוצה היושבת על הצלע, וברקע ים המלח וחמור
   - src: /images/tours/mar-saba/monastery-aerial.jpg
     alt: מנזר מר-סבא ומגדליו, מבט מהצלע שממול
   - src: /images/tours/mar-saba/candles-at-dusk.jpg
     alt: נרות דולקים על צלעות נחל קדרון בשעת הדמדומים
   - src: /images/tours/mar-saba/night-descent.jpg
     alt: טיילים עם פנסי ראש יורדים בשביל מדרגות בלילה, ומעליהם נרות דולקים על צלע המצוק
+  - src: /images/tours/mar-saba/hikers-embrace.jpg
+    alt: שלושה מטיילים עומדים חבוקים
+  - src: /images/tours/mar-saba/donkeys.jpg
+    alt: שני חמורים עומדים זה מול זה בפסגה במדבר יהודה
 date: 2026-12-18
 time: "09:15"
 ---
