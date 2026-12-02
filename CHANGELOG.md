@@ -14,6 +14,7 @@ Tour pages and registration. Goes live at the cutover (docs/architecture.md §7)
   A sales guard keeps the registration link off the live site until Meron opens sales.
 - Checks on every pull request (conventions, RTL, secret scan, lint, unit, build, E2E) [MT-3].
 - `deploy.yml`: tests, builds and publishes the site to GitHub Pages on every push to `main` [MT-12].
+- Sales are open for the Mar Saba tour: its page has the "להרשמה" button, leading to the registration Google Form [MT-32].
 - `npm run compare-live`: compares the built site with the live one before the cutover [MT-12].
 - Accessibility checks of every booking state and of reflow at 320 px; the hero loads first and the gallery loads lazily. The record of the pass, and the manual check that is left for Meron, are in docs/accessibility-check.md [MT-11, MT-30].
 
@@ -28,7 +29,6 @@ Tour pages and registration. Goes live at the cutover (docs/architecture.md §7)
 - The generated pages serve their fonts themselves instead of loading them from Google: no third-party request, and no visitor address shared with Google [MT-29].
 
 ### Before it goes live
-- Meron: put the cancellation text and a purpose line on each registration form, then set `salesOpen` to `true` and add `registrationUrl` to the tour file.
 - Meron: switch Pages to "GitHub Actions" at the cutover.
 
 ## v2.0

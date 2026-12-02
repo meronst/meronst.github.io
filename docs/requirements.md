@@ -85,5 +85,5 @@ These don't block Phase 2.
 - [x] Waiting list: a Google Form (received 02/12/2026).
 - [x] Registration: a Google Form per tour, whose confirmation message leads to PayBox (Meron, 02/12/2026).
 - [x] Receipts: Meron issues them himself (02/12/2026). Refunds go through PayBox; the cancellation text already says the clearing fee is kept in some cases.
-- [ ] The registration form states the cancellation policy and a purpose line for the personal details.
+- [x] The registration form states the cancellation policy and a purpose line for the personal details (Meron, 03/12/2026).
 - [x] Refund/cancellation policy: Meron's text is on the pages and he accepted it on 02/12/2026 ("OK for now"), without a separate legal check, so `cancellationPolicyFinal` is `true`. The same text still goes on each registration form, which can be reached without our site.

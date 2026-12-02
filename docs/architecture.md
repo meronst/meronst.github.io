@@ -87,7 +87,7 @@ become bold; any HTML is shown as text.
 ## 4. Site settings (`site.json`)
 | Setting | Purpose |
 |---|---|
-| `salesOpen` | `false` until Meron opens sales: the last switch. Put `registrationUrl` in the tour file at the same time |
+| `salesOpen` | `true` since 03/12/2026: Meron opened sales after adding the cancellation text and a purpose line to the registration form. Set it to `false` to close sales again. The tests don't depend on it |
 | `cancellationPolicyFinal` | `true` since 02/12/2026: Meron accepted the policy text ("OK for now"), without a separate legal check (MT-17). Set it back to `false` if the text is in doubt |
 | `waitlistUrl` | address of the waiting-list Google Form; required |
 
