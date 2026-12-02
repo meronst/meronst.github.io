@@ -123,7 +123,7 @@ No API or database of our own.
 **Registration form**
 - A plain link in the booking box (one include, `booking-box`), built from `registrationUrl`. It opens in the same tab, so
   the back button returns to the tour.
-- Under the button, the box says "לחצו לתשלום והרשמה" (Meron's wording, 30/11/2026).
+- The button says "להרשמה ותשלום" (Meron, 03/12/2026; before that a line "לחצו לתשלום והרשמה" sat under it). The box title "הרשמה" is read by screen readers only.
 - The form's confirmation message leads to the PayBox link, which is not on our site. The form states the cancellation
   policy and a purpose line for the personal details.
 - No third-party script or frame on any page. A build test checks it.

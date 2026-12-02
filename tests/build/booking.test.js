@@ -126,8 +126,8 @@ describe("the five states, with sales open", () => {
 
   const expected = {
     "no-date": { state: "no-date", message: /המועד הבא טרם נקבע/, jump: "לפרטים על המועד הבא", cardDate: null },
-    future: { state: "open", message: /לחצו לתשלום והרשמה/, jump: "להרשמה", cardDate: "01/04/2027", badge: "להרשמה" },
-    today: { state: "open", message: /לחצו לתשלום והרשמה/, jump: "להרשמה", cardDate: "10/03/2027", badge: "להרשמה" },
+    future: { state: "open", message: /booking-register[^>]*>להרשמה ותשלום</, jump: "להרשמה", cardDate: "01/04/2027", badge: "להרשמה" },
+    today: { state: "open", message: /booking-register[^>]*>להרשמה ותשלום</, jump: "להרשמה", cardDate: "10/03/2027", badge: "להרשמה" },
     "sold-out": { state: "sold-out", message: /אזלו המקומות\.[\s\S]*לרשימת המתנה - מלאו את הטופס\./, jump: "לפרטים על המועד הבא", cardDate: "02/04/2027", badge: "אזלו המקומות" },
     past: { state: "past", message: /הסיור התקיים — רוצים לשמוע על המועד הבא\?/, jump: "לפרטים על המועד הבא", cardDate: null },
   };
@@ -161,6 +161,15 @@ describe("the five states, with sales open", () => {
     const guarded = build({ salesOpen: false, cancellationPolicyFinal: false });
     assert.match(card(guarded, "future"), /tour-date/);
     assert.doesNotMatch(card(guarded, "future"), /tour-badge/);
+  });
+
+  test("a second button at the end of the page, only for the open and sold-out states, removed after the date", () => {
+    const bottom = (name) => page(site, name).match(/<p class="tour-bottom-cta"[^>]*>[\s\S]*?<\/p>/)?.[0];
+    for (const name of ["future", "today"]) {
+      assert.match(bottom(name), new RegExp(`data-tour-date="[\\d-]+"[\\s\\S]*href="${LINK}">להרשמה ותשלום<`));
+    }
+    assert.match(bottom("sold-out"), new RegExp(`href="${waitlistUrl}">לרשימת ההמתנה<`));
+    for (const name of ["no-date", "past"]) assert.equal(bottom(name), undefined, name);
   });
 
   test("only the two open pages hold the link, never the featured page", () => {

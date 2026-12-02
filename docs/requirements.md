@@ -31,7 +31,7 @@ path from that page: the registration form, then PayBox. Meron still matches pay
 
 ### F2 — Registration box
 - A "להרשמה" button that opens the tour's registration Google Form. Each tour has its own address (`registrationUrl`).
-- Under the button, the box says "לחצו לתשלום והרשמה" (Meron's wording, 30/11/2026). No third-party script or frame is loaded on meron.tours.
+- The button says "להרשמה ותשלום" (Meron, 03/12/2026; before that a line "לחצו לתשלום והרשמה" sat under it). The box title "הרשמה" is read by screen readers only. No third-party script or frame is loaded on meron.tours.
 - The price lives **only in the form and the PayBox link**; the page does not duplicate it.
 - The form's confirmation message holds the PayBox link. The payment address is not on our site.
 - The form carries the cancellation policy and a purpose line for the personal details (§8).

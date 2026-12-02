@@ -61,8 +61,8 @@
   /* When the page jumps here, leave room for the fixed header. */
   scroll-margin-block-start: 110px;
 }
-.booking-box h2 { color: var(--wine); }
 .booking-status { font-weight: 700; }
+.tour-bottom-cta { text-align: center; margin-block: 28px; }
 .booking-purpose { font-size: 14px; color: var(--ink-soft); }
 .booking-content { display: flex; flex-direction: column; gap: 10px; }
 .booking-box .btn { justify-content: center; }

@@ -63,7 +63,7 @@ data file to a checked, built tour page. The slice stops at the build because th
 
 **S8. Registration form link** (`booking`, `slice-3`)
 - `registrationUrl` replaces `tickchakUrl` (added in S7). An address that isn't a Google Form stops the build, with unit tests.
-- The Open state's "להרשמה" button leads to it, with "לחצו לתשלום והרשמה" under it.
+- The Open state's "להרשמה ותשלום" button leads to it (changed 03/12/2026, MT-33).
 - No page loads a third-party script or frame. A build test proves it.
 - A manual check on a phone, when sales are about to open: the way to the real form, to PayBox and back.
 
