@@ -78,11 +78,15 @@ layout: base.njk
       <section class="tour-section" aria-labelledby="know-title">
         <h2 id="know-title">{{ strings.tour.know }}</h2>
         <h3>{{ strings.tour.bring }}</h3>
+        {%- if bring %}
         <ul>
           {%- for item in bring %}
           <li>{{ item }}</li>
           {%- endfor %}
         </ul>
+        {%- else %}
+        <p>{{ strings.tour.bringLater }}</p>
+        {%- endif %}
         <h3>{{ strings.tour.suitability }}</h3>
         <p>{{ suitability }}</p>
         <h3>{{ strings.tour.cancellation }}</h3>

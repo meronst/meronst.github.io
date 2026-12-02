@@ -50,6 +50,12 @@ describe("valid data", () => {
     assert.deepEqual(errorsFor(dated()), []);
   });
 
+  test("a tour with a page can leave out the packing list, when it is sent after registration", () => {
+    const data = paged();
+    delete data.bring;
+    assert.deepEqual(errorsFor(data), []);
+  });
+
   test("a tour with a page can leave out the route, when the story already describes the day", () => {
     const data = paged();
     delete data.route;
@@ -83,7 +89,7 @@ describe("missing fields", () => {
     });
   }
 
-  for (const field of ["description", "meetingPoint", "difficulty", "distance", "ages", "bring", "suitability"]) {
+  for (const field of ["description", "meetingPoint", "difficulty", "distance", "ages", "suitability"]) {
     test(`a tour with a page needs ${field}`, () => {
       const data = paged();
       delete data[field];
