@@ -86,4 +86,4 @@ These don't block Phase 2.
 - [x] Registration: a Google Form per tour, whose confirmation message leads to PayBox (Meron, 02/12/2026).
 - [ ] Accountant and PayBox: who issues the tax receipt for a PayBox payment, how refunds work, and whether PayBox allows this use on Meron's account.
 - [ ] The registration form states the cancellation policy and a purpose line for the personal details.
-- [ ] Final refund/cancellation policy text, checked against consumer protection law. Until then the pages show a placeholder, and sales must not open. The same text goes on each registration form, which can be reached without our site.
+- [ ] Refund/cancellation policy: Meron's text is on the pages (02/12/2026). It still has to be checked against consumer protection law; until then `cancellationPolicyFinal` stays `false` and sales must not open. The same text goes on each registration form, which can be reached without our site.

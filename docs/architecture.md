@@ -88,7 +88,7 @@ become bold; any HTML is shown as text.
 | Setting | Purpose |
 |---|---|
 | `salesOpen` | `false` until the checks in requirements §8 are done |
-| `cancellationPolicyFinal` | `false` while the policy is a placeholder |
+| `cancellationPolicyFinal` | `false` until the policy text (sent by Meron on 02/12/2026) has been checked against consumer protection law (MT-17) |
 | `waitlistUrl` | address of the waiting-list Google Form; required |
 
 **Sales guard:** the production build includes the registration link only if both `salesOpen` and
