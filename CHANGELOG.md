@@ -24,7 +24,7 @@ Tour pages and registration. Goes live at the cutover (docs/architecture.md §7)
 - `sitemap.xml` and `tours/featured.html` are generated (see docs/release-comparison.md).
 
 ### Before it goes live
-- Meron: legal check of the cancellation text, accountant's answer on PayBox receipts and refunds [MT-16, MT-17].
+- Meron: put the cancellation text and a purpose line on each registration form, then set `salesOpen` to `true` and add `registrationUrl` to the tour file.
 - Meron: switch Pages to "GitHub Actions" at the cutover.
 
 ## v2.0

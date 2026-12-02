@@ -84,6 +84,6 @@ Rows 1, 2, 3 and 5 were about Tickchak. On 02/12/2026 ADR 0004 replaced it: the 
 These don't block Phase 2.
 - [x] Waiting list: a Google Form (received 02/12/2026).
 - [x] Registration: a Google Form per tour, whose confirmation message leads to PayBox (Meron, 02/12/2026).
-- [ ] Accountant and PayBox: who issues the tax receipt for a PayBox payment, how refunds work, and whether PayBox allows this use on Meron's account.
+- [x] Receipts: Meron issues them himself (02/12/2026). Refunds go through PayBox; the cancellation text already says the clearing fee is kept in some cases.
 - [ ] The registration form states the cancellation policy and a purpose line for the personal details.
-- [ ] Refund/cancellation policy: Meron's text is on the pages (02/12/2026). It still has to be checked against consumer protection law; until then `cancellationPolicyFinal` stays `false` and sales must not open. The same text goes on each registration form, which can be reached without our site.
+- [x] Refund/cancellation policy: Meron's text is on the pages and he accepted it on 02/12/2026 ("OK for now"), without a separate legal check, so `cancellationPolicyFinal` is `true`. The same text still goes on each registration form, which can be reached without our site.
