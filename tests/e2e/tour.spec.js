@@ -46,6 +46,18 @@ test("the Mar Saba page has no automatically detectable accessibility problems",
   expect(problems).toEqual([]);
 });
 
+test("every gallery picture loads", async ({ page }) => {
+  await page.goto(PATH);
+  const pictures = page.locator(".tour-gallery img");
+  expect(await pictures.count()).toBeGreaterThan(0);
+  // The pictures load lazily, so scroll each one into view before checking it.
+  for (const picture of await pictures.all()) {
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    expect(await picture.getAttribute("alt")).toBeTruthy();
+  }
+});
+
 test("a keyboard user can skip straight to the content", async ({ page }) => {
   await page.goto(PATH);
   await page.keyboard.press("Tab");
