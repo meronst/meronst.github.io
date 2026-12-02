@@ -178,9 +178,13 @@ test("the gallery loads lazily, and is left out completely when a tour has none"
   assert.doesNotMatch(html, /gallery/);
 });
 
-test("the cancellation policy is a placeholder that doesn't block the release", () => {
-  assert.match(html, /מדיניות הביטולים תפורסם לפני פתיחת ההרשמה/);
-  assert.doesNotMatch(html + fullHtml, /\[להשלמה\]/);
+test("the cancellation policy is Meron's text, as a list under its heading", () => {
+  const policy = valueOf(html, /<h3>מדיניות ביטולים<\/h3>\s*<ul>([\s\S]*?)<\/ul>/);
+  assert.equal(policy.match(/<li>/g).length, 3);
+  assert.match(policy, /עד 7 ימים לפני היציאה, החזר מלא; מעבר לכך יגבה מלוא התשלום\./);
+  assert.match(policy, /ע&quot;י המפיק/);
+  assert.match(policy, /עמלת ביטול של מערכת הסליקה/);
+  assert.doesNotMatch(html + fullHtml, /\[להשלמה\]|תפורסם לפני פתיחת ההרשמה/);
 });
 
 test("the quote link for private groups leads to the contact form", () => {

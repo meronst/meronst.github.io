@@ -1,6 +1,11 @@
 {#
-  The refund and cancellation policy, the same on every tour page.
-  This is a placeholder: the final text is required before sales open (docs/requirements.md §8).
-  It deliberately doesn't use the release marker, because the page may go live while sales are closed.
+  The refund and cancellation policy, the same on every tour page. The text is Meron's (02/12/2026), in strings.json.
+  The sales guard stays closed until "cancellationPolicyFinal" in site.json is set to true: do that once the text
+  has been checked against consumer protection law (Jira MT-17, docs/requirements.md section 8).
+  The same text must be on each registration form, which can be reached without our site.
 #}
-<p>{{ strings.tour.cancellationPlaceholder }}</p>
+<ul>
+  {%- for rule in strings.tour.cancellationPolicy %}
+  <li>{{ rule }}</li>
+  {%- endfor %}
+</ul>
