@@ -16,6 +16,15 @@ difficulty: מטיבי לכת בלבד
 distance: כ-13 ק״מ
 ages: קבוצת בוגרים. לא ילדים.
 suitability: מתאים למטיבי לכת בלבד. קבוצת בוגרים. לא ילדים.
+gallery:
+  - src: /images/tours/mar-saba/group-walking.jpg
+  - src: /images/tours/mar-saba/kidron-canyon.jpg
+  - src: /images/tours/mar-saba/group-listening.jpg
+  - src: /images/tours/mar-saba/monastery-aerial.jpg
+  - src: /images/tours/mar-saba/candles-at-dusk.jpg
+  - src: /images/tours/mar-saba/night-descent.jpg
+  - src: /images/tours/mar-saba/hikers-embrace.jpg
+  - src: /images/tours/mar-saba/donkeys.jpg
 date: 2026-12-18
 time: "09:15"
 ---
