@@ -162,6 +162,13 @@ test("all the sections appear, with the booking box first (right under the title
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
 });
 
+test("the story, gallery and what-to-know titles are hidden from the screen but kept for screen readers", () => {
+  for (const id of ["story-title", "gallery-title", "know-title"]) {
+    assert.match(fullHtml, new RegExp(`<h2 id="${id}" class="visually-hidden">`));
+  }
+  assert.doesNotMatch(fullHtml, /<h2 id="route-title" class=/);
+});
+
 test("the route and the packing list are lists, with hostile text kept as text", () => {
   assert.match(html, /<ol class="tour-route">\s*<li>תחנה &lt;script&gt;alert\(5\)&lt;\/script&gt;<\/li>\s*<li>תחנה שנייה<\/li>\s*<\/ol>/);
   assert.match(html, /<ul>\s*<li>מים<\/li>\s*<\/ul>/);
