@@ -1,0 +1,4 @@
+{#- The two ways to get in touch, used by every booking state except "open". #}
+{#- urlencode makes the Hebrew text safe to put inside a web address. #}
+<a class="btn btn-dark booking-whatsapp" href="{{ site.whatsappUrl }}?text={{ (strings.booking.whatsappText + ' ' + title) | urlencode }}" target="_blank" rel="noopener">{{ strings.booking.whatsapp }}</a>
+<a class="booking-form-link" href="{{ site.contactUrl }}">{{ strings.booking.contactForm }}</a>

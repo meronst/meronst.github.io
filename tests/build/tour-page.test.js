@@ -65,7 +65,7 @@ bring:
 suitability: לכולם
 date: 2026-12-10
 time: 18:30
-tickchakEvent: abc123
+tickchakUrl: https://tickchak.example/abc123
 ---
 סיפור.
 `;
@@ -94,17 +94,19 @@ before(() => {
   cpSync(join(root, "src"), workDir, { recursive: true });
   writeFileSync(join(workDir, "tours", "fixture.md"), fixture);
   writeFileSync(join(workDir, "tours", "full.md"), fullFixture);
-  // The same tour with a date but no route and no Tickchak event code.
+  // The same tour with a date but no route and no registration address.
   const plainFixture = fullFixture
     .replace("order: 100", "order: 101")
     .replace("route:\n  - תחנה\n", "")
-    .replace("tickchakEvent: abc123\n", "");
+    .replace("tickchakUrl: https://tickchak.example/abc123\n", "");
   writeFileSync(join(workDir, "tours", "plain.md"), plainFixture);
   const outDir = mkdtempSync(join(tmpdir(), "meron-tours-tour-"));
   try {
     const eleventy = join(root, "node_modules", "@11ty", "eleventy", "cmd.cjs");
     execFileSync(process.execPath, [eleventy, `--input=${relative(root, workDir)}`, `--output=${outDir}`, "--quiet"], {
       cwd: root,
+      // A fixed "today" before the fixtures' date, so the result doesn't change when that date arrives.
+      env: { ...process.env, BOOKING_TODAY: "2026-12-01", PREVIEW_BOOKING: "" },
     });
     html = readFileSync(join(outDir, "tours", "fixture.html"), "utf8");
     fullHtml = readFileSync(join(outDir, "tours", "full.html"), "utf8");
@@ -164,7 +166,7 @@ test("the route and the packing list are lists, with hostile text kept as text",
   assert.match(html, /<ul>\s*<li>מים<\/li>\s*<\/ul>/);
 });
 
-test("a tour without a route has no route section, and a date works without a Tickchak code", () => {
+test("a tour without a route has no route section, and a date works without a registration address", () => {
   assert.doesNotMatch(plainHtml, /route-title|tour-route|מסלול היום/);
   assert.match(plainHtml, /<bdi>10\/12\/2026<\/bdi>/);
   assert.match(plainHtml, /ההרשמה תיפתח בקרוב/);
@@ -188,13 +190,13 @@ test("the quote link for private groups leads to the contact form", () => {
 test("without a date, the booking box offers to get in touch about the next one", () => {
   assert.match(html, /המועד הבא טרם נקבע/);
   assert.doesNotMatch(html, /ההרשמה תיפתח בקרוב/);
-  assert.match(html, /<a class="tour-jump[^"]*" href="#booking">לפרטים על המועד הבא<\/a>/);
+  assert.match(html, /<a class="tour-jump[^"]*" href="#booking"[^>]*>לפרטים על המועד הבא<\/a>/);
 });
 
-test("with a date, the booking box says registration will open soon, and loads no booking widget", () => {
+test("with a date, the booking box says registration will open soon, and has no registration link while sales are closed", () => {
   assert.match(fullHtml, /ההרשמה תיפתח בקרוב/);
-  assert.match(fullHtml, /<a class="tour-jump[^"]*" href="#booking">להרשמה<\/a>/);
-  assert.doesNotMatch(fullHtml, /form\.loader|tickchak\.co|abc123/i);
+  assert.match(fullHtml, /<a class="tour-jump[^"]*" href="#booking"[^>]*>להרשמה<\/a>/);
+  assert.doesNotMatch(fullHtml, /tickchak\.|abc123/i);
 });
 
 test("the WhatsApp link in the booking box names the tour", () => {
@@ -225,7 +227,7 @@ test("each page has its own title, description, address and sharing picture", ()
 
 // Buyers need to copy the meeting point and print the page, and blocking keys hurts accessibility.
 test("nothing blocks copying, right-clicking or the keyboard", () => {
-  const assets = ["site.js", "site.css", "tour.css"].map((name) => readFileSync(join(root, "assets", name), "utf8"));
+  const assets = ["site.js", "site.css", "tour.css", "booking-date.js"].map((name) => readFileSync(join(root, "assets", name), "utf8"));
   assert.doesNotMatch([fullHtml, ...assets].join("\n"), /contextmenu|oncopy|onselectstart|'copy'|"copy"|keydown|user-select/i);
 });
 

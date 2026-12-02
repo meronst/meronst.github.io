@@ -62,8 +62,8 @@ data file to a checked, built tour page. The slice stops at the build because th
   deploy workflow can't set the preview flag.
 
 **S8. Tickchak registration link** (`booking`, `slice-3`) — needs M2
-- `tickchakUrl` replaces `tickchakEvent`; a bad address stops the build, with unit tests.
-- In the Open state, the booking box shows a "להרשמה" button to that address and says payment happens on Tickchak's page.
+- An address in `tickchakUrl` that isn't on Tickchak's domain stops the build, with unit tests. (S7 added the field and its `https://` check.)
+- With the real address, the Open state's "להרשמה" button (built in S7) leads to the event.
 - No page loads a Tickchak script or frame. A build test proves it.
 - A manual check on a phone with the real page: the way there and back, Hebrew, payment methods offered.
 

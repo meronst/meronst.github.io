@@ -62,6 +62,7 @@
 }
 .booking-box h2 { color: var(--wine); }
 .booking-status { font-weight: 700; }
+.booking-content { display: flex; flex-direction: column; gap: 10px; }
 .booking-box .btn { justify-content: center; }
 .booking-form-link, .tour-private a {
   display: inline-block; padding-block: 8px;
@@ -115,6 +116,12 @@
 .carousel-pause {
   background: none; border: 1px solid rgba(201,164,92,0.3); color: var(--gold);
   border-radius: 999px; padding-block: 8px; padding-inline: 16px; cursor: pointer; font: inherit; font-size: 14px;
+}
+
+.tour-date { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 700; margin-block-end: 10px; }
+.tour-badge {
+  background: var(--wine); color: #fff; border-radius: 999px;
+  padding-block: 2px; padding-inline: 12px; font-size: 14px;
 }
 
 /* The copyright line in site.css is too faint on the dark footer for WCAG AA (4.5:1); brighter here. */

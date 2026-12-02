@@ -9,6 +9,16 @@
       {{ tour.data.location }}
     </span>
     <h2>{{ tour.data.title }}</h2>
+    {#- A date only while it is still ahead; assets/booking-date.js removes it once the day has passed. #}
+    {%- set state = tour.data.booking %}
+    {%- if state != "no-date" and state != "past" %}
+    <p class="tour-date" data-tour-date="{{ tour.data.date }}">
+      <bdi>{{ tour.data.date | displayDate }}</bdi>
+      {%- if strings.featured.badge[state] %}
+      <span class="tour-badge">{{ strings.featured.badge[state] }}</span>
+      {%- endif %}
+    </p>
+    {%- endif %}
     <p class="tour-hook">{{ tour.data.hook | boldText | safe }}</p>
     <a href="{% if tour.data.hasPage %}{{ tour.url }}{% else %}{{ site.contactUrl }}{% endif %}" class="tour-cta">{{ strings.featured.cardLink }}</a>
   </div>

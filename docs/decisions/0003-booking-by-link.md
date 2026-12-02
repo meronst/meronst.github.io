@@ -1,6 +1,6 @@
 # ADR 0003 — Booking by a link to Tickchak, not an embedded form
 
-Status: proposed, 30/11/2026 (merging the pull request that adds this file accepts it)
+Status: accepted, 30/11/2026 (merged in PR #37)
 
 ## Context
 ADR 0001 chose Tickchak, and the design embedded its form in the tour page. The embed markup was never confirmed: the
