@@ -78,6 +78,7 @@ data file to a checked, built tour page. The slice stops at the build because th
 - A manual keyboard, screen reader and phone check against IS 5568 / WCAG 2.1 AA, including the way to the real form and PayBox and back, is
   recorded. Each failure gets a bug ticket.
 - On a phone, booking is reachable from the hero; gallery images load lazily.
+- Done 02/12/2026 (automated part): `docs/accessibility-check.md`. The manual check is Meron's.
 
 **S11. Deploy workflow and release preparation** (`release`, `slice-4`)
 - `deploy.yml` tests, builds and deploys on a push to `main`.

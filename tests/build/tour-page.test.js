@@ -187,7 +187,10 @@ test("without a packing list, the page says it is sent after registration", () =
 
 test("the gallery loads lazily, and is left out completely when a tour has none", () => {
   assert.equal(fullHtml.match(/<img [^>]*loading="lazy"/g).length, 2);
-  assert.match(fullHtml, /<img src="\/images\/tours\/tour-palmach\.jpg" alt="תמונה ראשונה" loading="lazy">/);
+  assert.match(fullHtml, /<img src="\/images\/tours\/tour-palmach\.jpg" alt="תמונה ראשונה" loading="lazy" decoding="async">/);
+  // The hero is what the visitor sees first: it must never be lazy, and loads before the rest.
+  assert.match(fullHtml, /<div class="tour-hero">\s*<img [^>]*fetchpriority="high"/);
+  assert.doesNotMatch(fullHtml.match(/<div class="tour-hero">\s*<img [^>]*>/)[0], /loading="lazy"/);
   assert.doesNotMatch(html, /gallery/);
 });
 
