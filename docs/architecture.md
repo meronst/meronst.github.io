@@ -127,6 +127,7 @@ No API or database of our own.
 - The form's confirmation message leads to the PayBox link, which is not on our site. The form states the cancellation
   policy and a purpose line for the personal details.
 - No third-party script or frame on any page. A build test checks it.
+- No third-party request at all on the generated pages: the two text fonts (Assistant and Frank Ruhl Libre, Hebrew and Latin parts, SIL Open Font License) are served from `fonts/` through `assets/fonts.css`, with their licences. `tests/build/third-party.test.js` checks it. The hand-written pages still load Google Fonts.
 - The form's address works for anyone who has it, whatever our sales guard says (§4).
 
 **Waiting list:** a link to one Google Form (name, phone, number of places, tour), from `waitlistUrl`, shown only in the
@@ -202,7 +203,7 @@ instant: it waits for the checks and the deploy.
   the hero". From 900px wide, the box moves to a side column that stays in view, and the button is hidden.
 - **Way back:** each tour page has the same breadcrumb as the category pages: טיולים › מיוחדים › the tour.
 - **SEO:** unique title, description, canonical URL and Open Graph image per tour page; sitemap generated.
-- **Performance:** sized, compressed images; lazy gallery; no third-party code on our pages.
+- **Performance:** sized, compressed images; lazy gallery; no third-party code or request on the generated pages (fonts are self-hosted, MT-29).
 - **Privacy:** meron.tours stores no booking data. No secrets are needed to build; the deploy uses GitHub's built-in
   token with only the Pages permissions it needs.
 
