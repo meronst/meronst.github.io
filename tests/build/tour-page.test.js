@@ -98,6 +98,7 @@ before(() => {
   const plainFixture = fullFixture
     .replace("order: 100", "order: 101")
     .replace("route:\n  - תחנה\n", "")
+    .replace("bring:\n  - מים\n", "")
     .replace("registrationUrl: https://forms.gle/abc123\n", "");
   writeFileSync(join(workDir, "tours", "plain.md"), plainFixture);
   const outDir = mkdtempSync(join(tmpdir(), "meron-tours-tour-"));
@@ -170,6 +171,11 @@ test("a tour without a route has no route section, and a date works without a re
   assert.doesNotMatch(plainHtml, /route-title|tour-route|מסלול היום/);
   assert.match(plainHtml, /<bdi>10\/12\/2026<\/bdi>/);
   assert.match(plainHtml, /ההרשמה תיפתח בקרוב/);
+});
+
+test("without a packing list, the page says it is sent after registration", () => {
+  assert.match(plainHtml, /<h3>מה להביא<\/h3>\s*<p>רשימת הציוד תישלח למשתתפים לאחר ההרשמה\.<\/p>/);
+  assert.doesNotMatch(fullHtml, /רשימת הציוד תישלח/);
 });
 
 test("the gallery loads lazily, and is left out completely when a tour has none", () => {

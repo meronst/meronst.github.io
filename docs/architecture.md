@@ -57,7 +57,8 @@ The file name is the slug: `src/tours/mar-saba.md` → `/tours/mar-saba.html`. T
 | `meetingPoint`, `difficulty`, `distance`, `ages` | if `hasPage` | detail chips |
 | `route` (list) | optional | route of the day; without it the page has no route section |
 | `gallery` (list of `src`, `alt`) | optional | |
-| `bring` (list), `suitability` | if `hasPage` | "what to know" |
+| `bring` (list) | optional | "what to know"; without it the page says the list is sent to participants after registration |
+| `suitability` | if `hasPage` | "what to know" |
 | `date`, `time` | optional, together | an open date; needs `hasPage: true` |
 | `registrationUrl` | optional | full `https://` address of the tour's registration Google Form; needs a `date`. Add it only when sales are about to open (the repository is public) |
 | `soldOut` | optional, default `false` | needs a date |
