@@ -84,6 +84,7 @@ data file to a checked, built tour page. The slice stops at the build because th
 - `_site/` is compared with the live site; every difference is expected and listed.
 - README (run, publish a tour, deploy, roll back) and CHANGELOG are written.
 - The cutover itself happens in Phase 5.
+- Done: `deploy.yml`, `npm run compare-live` and `docs/release-comparison.md`, README sections, `CHANGELOG.md`. Meron switches the Pages source at the cutover.
 
 ## Meron's tasks (Jira type: Task)
 | ID | Task | Needed for |
