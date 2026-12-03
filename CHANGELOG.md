@@ -2,7 +2,7 @@
 
 All notable changes to meron.tours. Newest first. Jira keys are in brackets.
 
-## v3.2 — in progress
+## v3.2 — released 03/12/2026
 
 ### Changed
 - One heading on the client logos strip and on the quote sections, with tighter quote cards. The featured page quotes run from the start, and the play/pause button is a small icon [MT-39].
