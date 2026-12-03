@@ -2,6 +2,11 @@
 
 All notable changes to meron.tours. Newest first. Jira keys are in brackets.
 
+## v3.2 — in progress
+
+### Changed
+- The hand-written pages load the fonts from meron.tours, not from Google Fonts [MT-37].
+
 ## v3.1 — released 03/12/2026
 
 ### Changed
