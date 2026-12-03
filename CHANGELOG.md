@@ -5,6 +5,8 @@ All notable changes to meron.tours. Newest first. Jira keys are in brackets.
 ## v3.2 — in progress
 
 ### Changed
+- One heading on the client logos strip and on the quote sections, with tighter quote cards. The featured page quotes run from the start, and the play/pause button is a small icon [MT-39].
+- Every quote carousel and the client logos strip has that pause button, and a "להמלצות נוספות" button under the quotes opens the Facebook page in a new tab. The four carousels share one script [MT-39].
 - The hand-written pages load the fonts from meron.tours, not from Google Fonts [MT-37].
 - Less empty space: smaller padding on the quote strip, sections and footer, and under section headings. Jumping to the contact section keeps its heading below the header [MT-38].
 
