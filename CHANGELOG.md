@@ -5,6 +5,7 @@ All notable changes to meron.tours. Newest first. Jira keys are in brackets.
 ## v3.2 — in progress
 
 ### Changed
+- One heading on the client logos strip and on the quote sections, with tighter quote cards. The featured page quotes run from the start, and the play/pause button is a small icon [MT-39].
 - The hand-written pages load the fonts from meron.tours, not from Google Fonts [MT-37].
 - Less empty space: smaller padding on the quote strip, sections and footer, and under section headings. Jumping to the contact section keeps its heading below the header [MT-38].
 

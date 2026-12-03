@@ -117,7 +117,10 @@
 .carousel-footer { flex-wrap: wrap; }
 .carousel-pause {
   background: none; border: 1px solid rgba(201,164,92,0.3); color: var(--gold);
-  border-radius: 999px; padding-block: 8px; padding-inline: 16px; cursor: pointer; font: inherit; font-size: 14px;
+  border-radius: 50%; inline-size: 32px; block-size: 32px; cursor: pointer; font: inherit; font-size: 11px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-slide, .testimonial-slide.active { animation: none; transition: none; }
 }
 
 .tour-date { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 700; margin-block-end: 10px; }

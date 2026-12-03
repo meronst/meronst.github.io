@@ -94,7 +94,6 @@
     }
   },
   "testimonials": {
-    "label": "מה אומרים",
     "title": "מטיילים מספרים",
     "count": "{current} מתוך {total}",
     "previous": "ההמלצה הקודמת",

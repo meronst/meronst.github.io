@@ -747,7 +747,7 @@ nav.main-nav a.active::after {
   background: rgba(250, 245, 236, 0.10);
   border: 1px solid rgba(201, 164, 92, 0.2);
   border-radius: var(--radius);
-  padding: 64px 36px 40px;
+  padding: 48px 28px 24px;
   position: relative;
   overflow: hidden;
 }
@@ -1012,7 +1012,7 @@ nav.main-nav a.active::after {
 @keyframes tSlideLeft  { from { transform: translateX(-90px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 .carousel-footer {
   display: flex; align-items: center; justify-content: center;
-  gap: 16px; margin-top: 24px;
+  gap: 16px; margin-top: 14px;
 }
 .carousel-btn {
   background: rgba(250,245,236,0.07);

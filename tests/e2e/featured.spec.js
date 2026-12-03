@@ -66,8 +66,11 @@ test("the quotes move on request, and can be paused and played", async ({ page }
   await expect(page.getByRole("button", { name: "ניגון" })).toBeVisible();
 });
 
-test("with reduced motion, the quotes don't move by themselves", async ({ page }) => {
+test("the quotes move by themselves from the start, also with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
   await page.goto(PATH);
-  await expect(page.getByRole("button", { name: "ניגון" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "עצירה" })).toBeVisible();
+  await page.clock.runFor(8500);
+  await expect(page.locator(".carousel-count")).toHaveText("2 מתוך 16");
 });
