@@ -1025,6 +1025,21 @@ nav.main-nav a.active::after {
   flex-shrink: 0;
 }
 .carousel-btn:hover { background: rgba(201,164,92,0.18); }
+/* On a 320 px screen with the fallback font the controls can be a little wider than the screen: let them wrap. */
+.carousel-footer { flex-wrap: wrap; }
+/* The small pause button of the quotes and of the logos strip. It must stay (WCAG 2.2.2). */
+.carousel-pause {
+  background: none; border: 1px solid rgba(201,164,92,0.3); color: var(--gold);
+  border-radius: 50%; inline-size: 32px; block-size: 32px; flex-shrink: 0; cursor: pointer; font: inherit; font-size: 11px;
+}
+.marquee-controls { display: flex; justify-content: center; margin-block-start: 12px; }
+/* On the light background the gold is too faint. */
+.marquee-controls .carousel-pause { color: var(--wine); border-color: var(--wine); }
+.clients-marquee.paused .clients-track { animation-play-state: paused; }
+.more-quotes { text-align: center; margin-block-start: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-slide, .testimonial-slide.active { animation: none; transition: none; }
+}
 .carousel-dots { display: flex; gap: 8px; align-items: center; }
 .carousel-dot {
   width: 9px; height: 9px; border-radius: 50%;

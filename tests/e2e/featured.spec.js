@@ -74,3 +74,39 @@ test("the quotes move by themselves from the start, also with reduced motion", a
   await page.clock.runFor(8500);
   await expect(page.locator(".carousel-count")).toHaveText("2 מתוך 16");
 });
+
+// Every page with moving content: it starts by itself, it can be stopped, and the quotes lead to the Facebook page.
+for (const path of ["/tours/companies.html", "/tours/events.html", "/tours/seniors.html", PATH]) {
+  test(`${path}: the quotes can be paused, and a button opens the Facebook page in a new tab`, async ({ page }) => {
+    await page.clock.install();
+    await page.goto(path);
+    const active = () => page.locator(".testimonial-slide.active").innerText();
+    const first = await active();
+    await page.clock.runFor(8500);
+    expect(await active()).not.toBe(first);
+
+    await page.getByRole("button", { name: "עצירה" }).click();
+    // Move the mouse away, so that only the button is holding the quotes.
+    await page.mouse.move(0, 0);
+    const held = await active();
+    await page.clock.runFor(20000);
+    expect(await active()).toBe(held);
+    await expect(page.getByRole("button", { name: "ניגון" })).toBeVisible();
+
+    const more = page.getByRole("link", { name: "להמלצות נוספות" });
+    await expect(more).toHaveAttribute("href", "https://www.facebook.com/meron.tours");
+    await expect(more).toHaveAttribute("target", "_blank");
+  });
+}
+
+test("the client logos strip can be paused and started again", async ({ page }) => {
+  await page.goto("/");
+  const track = page.locator(".clients-track");
+  const state = () => track.evaluate((el) => getComputedStyle(el).animationPlayState);
+  const controls = page.locator(".marquee-controls");
+  await controls.getByRole("button", { name: "עצירה" }).click();
+  expect(await state()).toBe("paused");
+  await controls.getByRole("button", { name: "ניגון" }).click();
+  await page.mouse.move(0, 0);
+  expect(await state()).toBe("running");
+});

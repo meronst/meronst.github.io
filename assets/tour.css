@@ -113,15 +113,6 @@
 .testimonial-slide, .testimonial-slide blockquote { margin: 0; }
 .testimonial-slide .testimonial { block-size: 100%; }
 .carousel-count { min-inline-size: 7em; text-align: center; font-weight: 700; }
-/* On a 320 px screen with the fallback font, the four controls are 1 px wider than the screen: let them wrap. */
-.carousel-footer { flex-wrap: wrap; }
-.carousel-pause {
-  background: none; border: 1px solid rgba(201,164,92,0.3); color: var(--gold);
-  border-radius: 50%; inline-size: 32px; block-size: 32px; cursor: pointer; font: inherit; font-size: 11px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .testimonial-slide, .testimonial-slide.active { animation: none; transition: none; }
-}
 
 .tour-date { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 700; margin-block-end: 10px; }
 .tour-badge {

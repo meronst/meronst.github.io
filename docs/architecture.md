@@ -37,7 +37,8 @@ assets/, images/, fonts/, robots.txt           copied unchanged
 _site/                       build output, not committed
 ```
 - The hand-written `tours/featured.html` and `sitemap.xml` were removed in S6: the templates produce both. The quote
-  slider's script is `assets/carousel.js`.
+  slider's script is `assets/carousel.js`. Since v3.2 the same script runs the quote carousels on the hand-written pages
+  and the pause button of the home page's logos strip; moving content always has a pause button (WCAG 2.2.2).
 - The existing pages keep their own header and footer. Generated pages share one include, so a menu or footer change
   must be made in both until the old pages are converted (not part of v3.0).
 
