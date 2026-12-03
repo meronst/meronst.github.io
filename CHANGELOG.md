@@ -6,6 +6,7 @@ All notable changes to meron.tours. Newest first. Jira keys are in brackets.
 
 ### Changed
 - The hand-written pages load the fonts from meron.tours, not from Google Fonts [MT-37].
+- Less empty space: smaller padding on the quote strip, sections and footer, and under section headings. Jumping to the contact section keeps its heading below the header [MT-38].
 
 ## v3.1 — released 03/12/2026
 
