@@ -37,7 +37,8 @@ assets/, images/, fonts/, robots.txt           copied unchanged
 _site/                       build output, not committed
 ```
 - The hand-written `tours/featured.html` and `sitemap.xml` were removed in S6: the templates produce both. The quote
-  slider's script is `assets/carousel.js`.
+  slider's script is `assets/carousel.js`. Since v3.2 the same script runs the quote carousels on the hand-written pages
+  and the pause button of the home page's logos strip; moving content always has a pause button (WCAG 2.2.2).
 - The existing pages keep their own header and footer. Generated pages share one include, so a menu or footer change
   must be made in both until the old pages are converted (not part of v3.0).
 
@@ -127,7 +128,7 @@ No API or database of our own.
 - The form's confirmation message leads to the PayBox link, which is not on our site. The form states the cancellation
   policy and a purpose line for the personal details.
 - No third-party script or frame on any page. A build test checks it.
-- No third-party request at all on the generated pages: the two text fonts (Assistant and Frank Ruhl Libre, Hebrew and Latin parts, SIL Open Font License) are served from `fonts/` through `assets/fonts.css`, with their licences. `tests/build/third-party.test.js` checks it. The hand-written pages still load Google Fonts.
+- No third-party request at all on the generated pages: the two text fonts (Assistant and Frank Ruhl Libre, Hebrew and Latin parts, SIL Open Font License) are served from `fonts/` through `assets/fonts.css`, with their licences. `tests/build/third-party.test.js` checks it. Since v3.2 the hand-written pages use the same `assets/fonts.css`, so no page loads Google Fonts (MT-37).
 - The form's address works for anyone who has it, whatever our sales guard says (§4).
 
 **Waiting list:** a link to one Google Form (name, phone, number of places, tour), from `waitlistUrl`, shown only in the

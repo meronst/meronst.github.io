@@ -21,9 +21,8 @@
 <meta property="og:image:height" content="1023">
 <meta property="og:locale" content="he_IL">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -147,8 +146,7 @@
 <section class="section clients">
   <div class="container">
     <div class="section-head reveal">
-      <span class="label">לקוחות שטיילו איתי</span>
-      <h2>חברות, ארגונים ומוסדות חינוך</h2>
+      <h2>לקוחות שטיילו איתי</h2>
     </div>
   </div>
   <div class="clients-marquee" aria-label="לוגואים של לקוחות">
@@ -186,6 +184,9 @@
       <div class="client" aria-hidden="true"><img class="logo-compact" src="/images/clients/sorek.jpg" alt="" loading="lazy"></div>
       <div class="client" aria-hidden="true"><img class="logo-wix" src="/images/clients/wix.svg" alt="" loading="lazy"></div>
     </div>
+  </div>
+  <div class="marquee-controls" data-pause="עצירה" data-play="ניגון">
+    <button type="button" class="carousel-pause" aria-label="עצירה"><span aria-hidden="true">❚❚</span></button>
   </div>
 </section>
 
@@ -342,5 +343,6 @@
 </a>
 
 <script src="/assets/site.js"></script>
+<script src="/assets/carousel.js"></script>
 </body>
 </html>

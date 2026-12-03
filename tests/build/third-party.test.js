@@ -1,7 +1,8 @@
-// Build test: the generated pages load nothing from another website (requirements, performance; MT-29).
+// Build test: the generated pages load nothing from another website (requirements, performance; MT-29), and no page
+// at all loads Google Fonts (MT-37).
 // Fonts, styles, scripts and pictures all come from meron.tours. Links people click (the registration form,
 // WhatsApp) are not loads, so they are not checked here.
-// The hand-written pages still use Google Fonts: only the generated pages (the ones that use tour.css) are checked.
+// The full "nothing from another site" check covers the generated pages (the ones that use tour.css).
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
@@ -48,6 +49,16 @@ test("generated pages load no stylesheet, font, script, picture or frame from an
     }
   }
   assert.deepEqual(found, []);
+});
+
+test("no page or stylesheet asks Google for fonts, and every page links our own fonts.css", () => {
+  const files = readdirSync(outDir, { recursive: true }).filter((name) => /\.(html|css)$/.test(name));
+  for (const name of files) {
+    const text = readFileSync(join(outDir, name), "utf8");
+    assert.doesNotMatch(text, /fonts\.(googleapis|gstatic)\.com/, name);
+    // Pages that use a site stylesheet need the fonts: small redirect or verification files have none.
+    if (name.endsWith(".html") && /href="[^"]*(site|tour)\.css"/.test(text)) assert.match(text, /href="\/assets\/fonts\.css"/, name);
+  }
 });
 
 test("the stylesheets of the generated pages load no font or file from another site", () => {

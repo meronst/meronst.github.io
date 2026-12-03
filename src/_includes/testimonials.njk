@@ -2,7 +2,6 @@
 <section class="section testimonials" id="testimonials">
   <div class="container">
     <div class="section-head reveal">
-      <span class="label">{{ strings.testimonials.label }}</span>
       <h2>{{ strings.testimonials.title }}</h2>
     </div>
     <div class="testimonial-carousel" id="featuredCarousel" data-count="{{ strings.testimonials.count }}" data-pause="{{ strings.testimonials.pause }}" data-play="{{ strings.testimonials.play }}">
@@ -20,8 +19,9 @@
         <button type="button" class="carousel-btn carousel-prev" aria-label="{{ strings.testimonials.previous }}">&#8249;</button>
         <span class="carousel-count">{{ strings.testimonials.count | replace("{current}", 1) | replace("{total}", testimonials.length) }}</span>
         <button type="button" class="carousel-btn carousel-next" aria-label="{{ strings.testimonials.next }}">&#8250;</button>
-        <button type="button" class="carousel-pause">{{ strings.testimonials.pause }}</button>
+        <button type="button" class="carousel-pause" aria-label="{{ strings.testimonials.pause }}"><span aria-hidden="true">❚❚</span></button>
       </div>
     </div>
+    <p class="more-quotes"><a class="btn btn-primary" href="https://www.facebook.com/meron.tours" target="_blank" rel="noopener">{{ strings.testimonials.more }}</a></p>
   </div>
 </section>
