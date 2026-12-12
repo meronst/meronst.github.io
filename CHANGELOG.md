@@ -2,6 +2,11 @@
 
 All notable changes to meron.tours. Newest first. Jira keys are in brackets.
 
+## v3.3 — released 12/12/2026
+
+### Added
+- The footer of every page links to the Instagram account, @meron.tours [MT-42].
+
 ## v3.2 — released 03/12/2026
 
 ### Changed
